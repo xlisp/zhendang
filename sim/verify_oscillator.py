@@ -320,7 +320,7 @@ def run_nonlinear_transient(q1, q2, q3):
     ilm_ss = ilm_wave[mask_ss]
 
     # 对稳态 ve1_ss 做 FFT, 并在频域精确通过 Q2+Q3+R12+5阶LPF 的复数传递函数 H(f)
-    N = len(t_ss) - 1  # 去掉末尾重复点确保严格周期截断
+    N = len(t_ss) - 1  # 去掉末尾重复点
     t_per = t_ss[:N]
     dt = t_per[1] - t_per[0]
     ve1_per = ve1_ss[:N]
@@ -337,7 +337,6 @@ def run_nonlinear_transient(q1, q2, q3):
         else:
             b = analyze_buffer_and_lpf(fk, q2, q3, r_load=50.0)
             H_full[k] = b["Av_total"]
-            # 无 LPF 时 (直接 R12=43Ω 接 50Ω) 近似幅频响应: 除以 LPF 的 S21
             H_nolpf[k] = b["Av_total"] / (b["H_lpf"] if abs(b["H_lpf"]) > 1e-9 else 1.0)
 
     VOUT_f = VE1_f * H_full
@@ -345,15 +344,21 @@ def run_nonlinear_transient(q1, q2, q3):
     vout_per = np.fft.irfft(VOUT_f, n=N)
     vnolpf_per = np.fft.irfft(VNOLPF_f, n=N)
 
-    # 提取 1~5 次谐波幅值 (单边峰值)
-    amp_e1 = (2.0 / N) * np.abs(VE1_f)
-    amp_out = (2.0 / N) * np.abs(VOUT_f)
-    amp_nolpf = (2.0 / N) * np.abs(VNOLPF_f)
+    # 取中间稳态段 (避开循环卷积首尾边缘效应) 加 Hann 窗计算精准频谱与谐波
+    m_mid = (t_per >= 0.4e-6) & (t_per <= 1.6e-6)
+    vout_mid = vout_per[m_mid]
+    vnolpf_mid = vnolpf_per[m_mid]
+    Nm = len(vout_mid)
+    win = np.hanning(Nm)
+    win_norm = 2.0 / np.sum(win)
+    freqs_m = np.fft.rfftfreq(Nm, d=dt)
+    amp_out = win_norm * np.abs(np.fft.rfft(vout_mid * win))
+    amp_nolpf = win_norm * np.abs(np.fft.rfft(vnolpf_mid * win))
 
-    def find_peak_around(amp, f_target, bw=0.6e6):
-        m = np.abs(freqs - f_target) <= bw
+    def find_peak_around(amp, f_target, bw=1.2e6):
+        m = np.abs(freqs_m - f_target) <= bw
         idx_p = np.argmax(amp[m])
-        f_pk = freqs[m][idx_p]
+        f_pk = freqs_m[m][idx_p]
         a_pk = amp[m][idx_p]
         return f_pk, a_pk
 
@@ -374,15 +379,15 @@ def run_nonlinear_transient(q1, q2, q3):
     h2_nolpf_dbc = 20.0 * np.log10(max(a2_nolpf, 1e-12) / a1_nolpf)
     h3_nolpf_dbc = 20.0 * np.log10(max(a3_nolpf, 1e-12) / a1_nolpf)
 
-    vout_rms = np.sqrt(np.mean(vout_per ** 2))
-    vout_pp = np.max(vout_per) - np.min(vout_per)
+    vout_rms = np.sqrt(np.mean(vout_mid ** 2))
+    vout_pp = np.max(vout_mid) - np.min(vout_mid)
     p_out_dbm = 10.0 * np.log10((vout_rms ** 2 / 50.0) / 1e-3)
     p_xtal_sim = np.mean(ilm_ss ** 2) * RM
 
     return dict(
         t_full=t, ve1_full=ve1_wave, vb1_full=vb1_wave,
         t_per=t_per, ve1_per=ve1_per, vout_per=vout_per, vnolpf_per=vnolpf_per,
-        freqs=freqs, amp_out=amp_out, amp_nolpf=amp_nolpf,
+        freqs=freqs_m, amp_out=amp_out, amp_nolpf=amp_nolpf,
         f1_pk=f1_pk, a1_out=a1_out, h2_dbc=h2_dbc, h3_dbc=h3_dbc, h4_dbc=h4_dbc,
         h2_nolpf_dbc=h2_nolpf_dbc, h3_nolpf_dbc=h3_nolpf_dbc,
         thd_pct=thd_pct, vout_rms=vout_rms, vout_pp=vout_pp,
@@ -417,7 +422,7 @@ def generate_plots(q1, q2, q3, steady, sim):
         ax1.axvline(f_mark, color="#9E9E9E", ls=":", lw=1.0)
         ax1.scatter([f_mark], [val], color="#D32F2F", zorder=5, s=36)
         ax1.annotate(f"{lbl}\nS21={val:.1f} dB", xy=(f_mark, val),
-                     xytext=(f_mark + 2.5, val + (4 if f_mark > 20 else -10)),
+                     xytext=(f_mark - 15 if f_mark == 20 else f_mark + 3.0, val - 15 if f_mark == 20 else val + 6),
                      fontsize=9, color="#B71C1C",
                      arrowprops=dict(arrowstyle="->", color="#B71C1C", lw=0.9))
     ax1.set_ylim(-65, 10)
@@ -456,11 +461,12 @@ def generate_plots(q1, q2, q3, steady, sim):
     ax_start.set_ylabel("电压 V(E1) (V)")
     ax_start.grid(True, alpha=0.35)
 
-    # 子图 B: 稳态 4 个周期波形对比 (LPF 前 vs SMA 50Ω 输出)
-    mask_4cyc = sim["t_per"] <= 200e-9
-    ax_wave.plot(sim["t_per"][mask_4cyc] * 1e9, sim["vnolpf_per"][mask_4cyc],
+    # 子图 B: 稳态中间段 4 个周期波形对比 (LPF 前 vs SMA 50Ω 输出, 避开 FFT 边界)
+    mask_4cyc = (sim["t_per"] >= 600e-9) & (sim["t_per"] <= 800e-9)
+    t_4cyc_ns = (sim["t_per"][mask_4cyc] - 600e-9) * 1e9
+    ax_wave.plot(t_4cyc_ns, sim["vnolpf_per"][mask_4cyc],
                  lw=1.4, ls="--", color="#FB8C00", alpha=0.85, label="LPF 滤波前 (50Ω等效)")
-    ax_wave.plot(sim["t_per"][mask_4cyc] * 1e9, sim["vout_per"][mask_4cyc],
+    ax_wave.plot(t_4cyc_ns, sim["vout_per"][mask_4cyc],
                  lw=2.2, color="#1565C0", label=f"SMA 50Ω 输出 ({sim['vout_pp']:.2f} Vpp, {sim['p_out_dbm']:+.1f} dBm)")
     ax_wave.set_title("稳态 20 MHz 波形对比 (4 个完整周期)")
     ax_wave.set_xlabel("时间 (ns)")
@@ -514,7 +520,7 @@ def generate_plots(q1, q2, q3, steady, sim):
     ax1.axvline(CT1_NOM * 1e12, color="#D32F2F", ls=":", lw=1.2, label=f"标称校准点 CT1 = {CT1_NOM*1e12:.0f} pF")
     ax1.scatter([CT1_NOM * 1e12], [steady["err_ppm"]], color="#D32F2F", s=45, zorder=5)
     ax1.annotate(f"CT1={CT1_NOM*1e12:.0f}pF\nΔf={steady['err_ppm']:+.1f} ppm\nCL_eff={steady['CL_eff']*1e12:.2f} pF",
-                 xy=(CT1_NOM * 1e12, steady["err_ppm"]), xytext=(CT1_NOM * 1e12 - 14, steady["err_ppm"] + 50),
+                 xy=(CT1_NOM * 1e12, steady["err_ppm"]), xytext=(CT1_NOM * 1e12 - 12, steady["err_ppm"] + 88),
                  fontsize=9, color="#B71C1C",
                  arrowprops=dict(arrowstyle="->", color="#B71C1C", lw=0.9))
     ax1.set_ylabel("频率牵引偏差 (ppm)")
