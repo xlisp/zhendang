@@ -1,0 +1,125 @@
+* ============================================================================
+* 5V 输入、20MHz 50Ω 射频正弦波分立晶体振荡器 (BJT Colpitts + 2级缓冲 + 5阶LPF)
+* 兼容模拟器: ngspice / LTspice / Xyce
+* 供电电压: +5.0V DC (总电流约 20 mA)
+* 目标输出: 20.000 MHz 正弦波, ~+4 dBm (~1.0 Vpp @ 50Ω), THD < 0.6%
+* ============================================================================
+
+.title 5V 20MHz Discrete BJT Colpitts Crystal Oscillator (50-Ohm Sine Output)
+
+* ----------------------------
+* 1. 电源与去耦网络
+* ----------------------------
+V_IN    VIN_5V   0       DC 5.0
+* 磁珠 FB1 / FB2 在 20MHz 下的近似等效模型 (BLM18PG121SN1D: Rdc=0.05, L~0.19uH, R_loss~35Ω)
+L_FB1   VIN_5V   VCC_L1  0.19u
+R_FB1S  VCC_L1   VCC     0.05
+R_FB1P  VIN_5V   VCC     35
+
+C1      VIN_5V   0       10u
+C2      VCC      0       100n
+C3      VCC      0       1n
+
+L_FB2   VCC      VOSC_L1 0.19u
+R_FB2S  VOSC_L1  VCC_OSC 0.05
+R_FB2P  VCC      VCC_OSC 35
+
+C6      VCC_OSC  0       100n
+C7      VCC_OSC  0       1n
+
+C15     VCC      0       100n
+C16     VCC      0       1n
+
+* ----------------------------
+* 2. 第一级: Q1 20MHz Colpitts 晶体振荡核心
+* ----------------------------
+Q1      VCC_OSC  B1      E1      Q2N3904
+R1      VCC_OSC  B1      15k
+R2      B1       0       10k
+R3      E1       0       1.2k
+C4      B1       E1      33p
+C5      E1       0       82p
+
+* 20.000 MHz 基频石英晶体等效电路 (CL=18pF, Rm=30Ω, Cm=12fF, C0=4pF)
+* 标称串联谐振频率 fs = 19.994547 MHz -> 在 CL=18pF 时准确振荡于 20.000000 MHz
+* 注: 为了在 SPICE 瞬态仿真中快速起振, 可使用下方的标准参数 (实际 Q~22100 需要约 0.5-1.5ms 起振),
+*     或在快速仿真时开启下方注释中的 "加速起振" 初始电流 .ic I(L_Y1)=1mA
+R_YM    B1       Y_N1    30
+L_YM    Y_N1     Y_N2    5.280446m
+C_YM    Y_N2     Y_BOT   12f
+C_Y0    B1       Y_BOT   4p
+
+* 串联微调电容 CT1 (10-50pF, 标称校准值 39pF)
+CT1     Y_BOT    0       39p
+
+* ----------------------------
+* 3. 第二级: Q2 Class-A 共发射极缓冲放大级 (负反馈线性化)
+* ----------------------------
+C8      E1       B2      68p
+Q2      C2       B2      E2      Q2N3904
+R4      VCC      B2      15k
+R5      B2       0       6.8k
+R6      E2       E2_MID  56
+R7      E2_MID   0       120
+C9      E2_MID   0       100n
+R8      VCC      C2      390
+
+* ----------------------------
+* 4. 第三级: Q3 Class-A 射极跟随器 + 50Ω 阻抗匹配
+* ----------------------------
+C10     C2       B3      10n
+Q3      VCC      B3      E3      Q2N3904
+R9      VCC      B3      4.7k
+R10     B3       0       4.7k
+R11     E3       0       120
+C11     E3       LPF_SRC 100n
+R12     LPF_SRC  LPF_IN  43
+
+* ----------------------------
+* 5. 第四级: 5阶 50Ω 切比雪夫低通滤波器 (fc ~ 25MHz) + 50Ω SMA 负载
+* ----------------------------
+C12     LPF_IN   0       150p
+L1      LPF_IN   L1_R    470n
+R_L1    L1_R     LPF_MID 1.48
+C13     LPF_MID  0       270p
+L2      LPF_MID  L2_R    470n
+R_L2    L2_R     RF_OUT  1.48
+C14     RF_OUT   0       150p
+
+* 50Ω 射频负载 (J2 SMA 输出端)
+R_LOAD  RF_OUT   0       50
+
+* ----------------------------
+* 6. MMBT3904 / 2N3904 标准 Gummel-Poon 模型
+* ----------------------------
+.model Q2N3904 NPN(
++ IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=200 NE=1.259 ISE=6.734f
++ IKF=66.78m XTB=1.5 BR=0.7371 NC=2 ISC=0 IKR=0 RC=1
++ CJC=3.638p MJC=0.3085 VJC=0.75 FC=0.5 CJE=4.493p MJE=0.2593 VJE=0.75
++ TR=239.5n TF=301.2p ITF=0.4 VTF=4 XTF=2 RB=10 )
+
+* ----------------------------
+* 7. 仿真激励与控制语句
+* ----------------------------
+* 给晶体电感一个微小初始扰动以加速高 Q 晶体稳态建立 (不改变稳态幅度与频率)
+.ic I(L_YM)=2m
+
+* 瞬态分析: 仿真至 50us (配合 .ic 可迅速进入稳态; 若不加 .ic 请仿真至 2ms)
+* 最大步长 1ns 以保证 20MHz 及其高次谐波的 FFT 精度
+.tran 1n 50u 45u 1n uic
+
+.control
+  set filetype=ascii
+  op
+  print v(b1) v(e1) v(b2) v(e2) v(c2) v(b3) v(e3) i(v_in)
+  run
+  meas tran vout_pp PP v(rf_out) from=48u to=50u
+  meas tran vout_rms RMS v(rf_out) from=48u to=50u
+  let pout_dbm = 10*log10((vout_rms*vout_rms/50)/1e-3)
+  print vout_pp vout_rms pout_dbm
+  linearize v(rf_out)
+  fft v(rf_out)
+  plot db(v(rf_out)) xlimit 0 100Meg
+.endc
+
+.end
