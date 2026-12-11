@@ -1,0 +1,43 @@
+Designator,Quantity,Value,Footprint,Category,Tolerance_Spec,Manufacturer_Part_Ref,LCSC_Ref,Notes
+Q1,1,MMBT3904,SOT-23,NPN三极管,"fT>=300MHz, hFE=100-300",ON Semi MMBT3904LT1G,C20526,Colpitts振荡核心(直插替代: 2N3904)
+Q2,1,MMBT3904,SOT-23,NPN三极管,"fT>=300MHz, hFE=100-300",ON Semi MMBT3904LT1G,C20526,Class-A共射缓冲放大级
+Q3,1,MMBT3904,SOT-23,NPN三极管,"fT>=300MHz, hFE=100-300",ON Semi MMBT3904LT1G,C20526,Class-A射极跟随器50Ω驱动级
+Y1,1,20.000MHz,HC-49S (SMD),石英晶体,"基频, CL=18pF, Rm<=40Ω, ±20ppm, 500uW",YXC X49SM20MSD2SI,C12674,20MHz基频晶体(不可用3次泛音晶体)
+CT1,1,10-50pF,Trimmer 3x3/4x4mm,微调电容,"NP0陶瓷微调, 标称调谐点~39pF",Murata TZB4R500AB10R00,C110443,串联频率校准微调电容(可选固定39pF C0G替代)
+FB1,1,120Ω@100MHz,0603,磁珠,"Rdc<=0.05Ω, Imax>=2A",Murata BLM18PG121SN1D,C14709,5V主电源输入滤波磁珠
+FB2,1,120Ω@100MHz,0603,磁珠,"Rdc<=0.05Ω, Imax>=2A",Murata BLM18PG121SN1D,C14709,振荡级电源退耦隔离磁珠
+L1,1,470nH,0805,绕线射频电感,"5%, Q>=40@20MHz, SRF>=350MHz",Murata LQW2BANR47J00L,C284798,5阶50Ω LPF电感(禁止用叠层功率电感)
+L2,1,470nH,0805,绕线射频电感,"5%, Q>=40@20MHz, SRF>=350MHz",Murata LQW2BANR47J00L,C284798,5阶50Ω LPF电感(禁止用叠层功率电感)
+R1,1,15kΩ,0603,贴片电阻,"1%, 1/10W",Yageo RC0603FR-0715KL,C22809,Q1上偏置电阻
+R2,1,10kΩ,0603,贴片电阻,"1%, 1/10W",Yageo RC0603FR-0710KL,C25804,Q1下偏置电阻
+R3,1,1.8kΩ,0603,贴片电阻,"1%, 1/10W",Yageo RC0603FR-071K8L,C4184,Q1发射极电阻(控制Ie≈0.73mA与晶体激励功率)
+R4,1,15kΩ,0603,贴片电阻,"1%, 1/10W",Yageo RC0603FR-0715KL,C22809,Q2上偏置电阻
+R5,1,6.8kΩ,0603,贴片电阻,"1%, 1/10W",Yageo RC0603FR-076K8L,C23212,Q2下偏置电阻
+R6,1,82Ω,0603,贴片电阻,"1%, 1/10W",Yageo RC0603FR-0782RL,C23251,Q2发射极交流负反馈电阻
+R7,1,120Ω,0603,贴片电阻,"1%, 1/10W",Yageo RC0603FR-07120RL,C22787,Q2发射极直流偏置电阻(C9旁路)
+R8,1,390Ω,0603,贴片电阻,"1%, 1/10W",Yageo RC0603FR-07390RL,C23151,Q2集电极负载电阻
+R9,1,4.7kΩ,0603,贴片电阻,"1%, 1/10W",Yageo RC0603FR-074K7L,C23162,Q3上偏置电阻
+R10,1,4.7kΩ,0603,贴片电阻,"1%, 1/10W",Yageo RC0603FR-074K7L,C23162,Q3下偏置电阻
+R11,1,120Ω,0603,贴片电阻,"1%, 1/10W",Yageo RC0603FR-07120RL,C22787,Q3发射极偏置电阻(Ie≈13.4mA)
+R12,1,43Ω,0603,贴片电阻,"1%, 1/10W",Yageo RC0603FR-0743RL,C23164,50Ω输出源端串联匹配电阻
+C1,1,10uF,0805,贴片电容,"16V, X7R, 10%",Samsung CL21A106KOFNNNE,C15850,5V输入主储能滤波电容
+C2,1,100nF,0603,贴片电容,"50V, X7R, 10%",Samsung CL10B104KB8NNNC,C14663,VCC退耦电容
+C3,1,1nF,0603,贴片电容,"50V, C0G/NP0, 5%",Samsung CL10C102JB8NNNC,C1588,VCC高频退耦电容
+C4,1,33pF,0603,贴片电容,"50V, C0G/NP0, 5%",Samsung CL10C330JB8NNNC,C1663,Colpitts反馈电容Cbe(必须C0G/NP0)
+C5,1,82pF,0603,贴片电容,"50V, C0G/NP0, 5%",Samsung CL10C820JB8NNNC,C1681,Colpitts反馈电容Ceg(必须C0G/NP0)
+C6,1,100nF,0603,贴片电容,"50V, X7R, 10%",Samsung CL10B104KB8NNNC,C14663,VCC_OSC退耦(Q1集电极交流接地)
+C7,1,1nF,0603,贴片电容,"50V, C0G/NP0, 5%",Samsung CL10C102JB8NNNC,C1588,VCC_OSC高频退耦
+C8,1,68pF,0603,贴片电容,"50V, C0G/NP0, 5%",Samsung CL10C680JB8NNNC,C1678,Q1至Q2轻耦合电容(必须C0G/NP0)
+C9,1,100nF,0603,贴片电容,"50V, X7R, 10%",Samsung CL10B104KB8NNNC,C14663,R7交流旁路电容
+C10,1,10nF,0603,贴片电容,"50V, X7R/C0G, 10%",Samsung CL10B103KB8NNNC,C57112,Q2至Q3级间耦合电容
+C11,1,100nF,0603,贴片电容,"50V, X7R, 10%",Samsung CL10B104KB8NNNC,C14663,Q3发射极输出隔直电容
+C12,1,180pF,0603,贴片电容,"50V, C0G/NP0, 2%/5%",Samsung CL10C181JB8NNNC,C1647,5阶LPF输入并联电容(必须C0G/NP0)
+C13,1,330pF,0603,贴片电容,"50V, C0G/NP0, 2%/5%",Samsung CL10C331JB8NNNC,C1664,5阶LPF中间并联电容(必须C0G/NP0)
+C14,1,180pF,0603,贴片电容,"50V, C0G/NP0, 2%/5%",Samsung CL10C181JB8NNNC,C1647,5阶LPF输出并联电容(必须C0G/NP0)
+C15,1,100nF,0603,贴片电容,"50V, X7R, 10%",Samsung CL10B104KB8NNNC,C14663,Q3集电极就近退耦电容
+C16,1,1nF,0603,贴片电容,"50V, C0G/NP0, 5%",Samsung CL10C102JB8NNNC,C1588,Q3集电极高频退耦电容
+J1,1,2.54mm 1x2排针,PinHeader 1x02 P2.54mm,连接器,直插2Pin,通用 2.54mm 排针/KF301端子,C492401,5V直流电源输入(Pin1=+5V, Pin2=GND)
+J2,1,SMA 50Ω 边沿焊母座,SMA-Edge-1.6mm,射频连接器,"50Ω, 适用1.6mm板厚",SMA-KHD44 / Amphenol 132289,C496550,20MHz 50Ω同轴射频输出接口
+TP1,1,1.2mm 焊盘,TestPoint D1.2mm,测试点,PCB焊盘(无需采购),-,-,Q1发射极监测点(E1)
+TP2,1,1.2mm 焊盘,TestPoint D1.2mm,测试点,PCB焊盘(无需采购),-,-,Q2集电极监测点(C2)
+TP3,1,1.2mm 焊盘,TestPoint D1.2mm,测试点,PCB焊盘(无需采购),-,-,示波器探头接地弹簧参考点(GND)

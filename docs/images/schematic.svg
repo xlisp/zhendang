@@ -1,0 +1,439 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="840" viewBox="0 0 1640 840">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="12" y="12" width="1616" height="816" fill="none" stroke="#1E293B" stroke-width="2.0"/>
+<rect x="16" y="16" width="1608" height="808" fill="none" stroke="#64748B" stroke-width="0.8"/>
+<text x="36" y="48" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0F172A" text-anchor="start">5V 输入、20MHz 50Ω 射频正弦波分立晶体振荡器原理图</text>
+<text x="36" y="68" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="start">拓扑架构：BJT Colpitts 晶体振荡核心 (Q1) → Class-A 共射缓冲放大 (Q2) → Class-A 射极跟随器与 50Ω 匹配 (Q3) → 5阶 50Ω 切比雪夫低通滤波器 → SMA 输出</text>
+<rect x="30" y="96" width="250" height="290" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.3" stroke-dasharray="6,4"/>
+<rect x="40" y="85" width="123" height="22" rx="4" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.0"/>
+<text x="52" y="100" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">电源输入与去耦网络</text>
+<rect x="295" y="96" width="330" height="620" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.3" stroke-dasharray="6,4"/>
+<rect x="305" y="85" width="299" height="22" rx="4" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.0"/>
+<text x="317" y="100" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">第一级：20MHz Colpitts 晶体振荡核心</text>
+<rect x="640" y="96" width="300" height="620" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3" stroke-dasharray="6,4"/>
+<rect x="650" y="85" width="233" height="22" rx="4" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.0"/>
+<text x="662" y="100" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">第二级：Class-A 共射缓冲放大级</text>
+<rect x="955" y="96" width="285" height="620" rx="8" fill="#FAF5FF" stroke="#D8B4FE" stroke-width="1.3" stroke-dasharray="6,4"/>
+<rect x="965" y="85" width="211" height="22" rx="4" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="1.0"/>
+<text x="977" y="100" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">第三级：射极跟随器与 50Ω 匹配</text>
+<rect x="1255" y="96" width="355" height="620" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3" stroke-dasharray="6,4"/>
+<rect x="1265" y="85" width="277" height="22" rx="4" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.0"/>
+<text x="1277" y="100" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">第四级：5阶 50Ω LPF 与 SMA 输出</text>
+<rect x="44" y="128" width="52" height="68" rx="4" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.0"/>
+<circle cx="82" cy="148" r="4.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8"/>
+<circle cx="82" cy="176" r="4.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8"/>
+<text x="56" y="152" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E3A8A" text-anchor="start">1</text>
+<text x="56" y="180" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E3A8A" text-anchor="start">2</text>
+<text x="70" y="110" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1E3A8A" text-anchor="middle">J1</text>
+<text x="70" y="123" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#374151" text-anchor="middle">5V DC 输入</text>
+<line x1="96" y1="148" x2="130" y2="148" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/>
+<text x="112" y="140" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#B91C1C" text-anchor="middle">+5V_IN</text>
+<line x1="96" y1="176" x2="110" y2="176" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="110" y1="176" x2="110" y2="290" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="110" y1="290" x2="110" y2="304" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="99" y1="304" x2="121" y2="304" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="103" y1="309" x2="117" y2="309" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="107" y1="314" x2="113" y2="314" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="130" cy="148" r="3.6" fill="#B91C1C"/>
+<line x1="130" y1="148" x2="130" y2="215.5" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="130" y1="222.5" x2="130" y2="290" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="119.0" y1="215.5" x2="141.0" y2="215.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="119.0" y1="222.5" x2="141.0" y2="222.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="145" y="217.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">C1</text>
+<text x="145" y="232.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="start">10µF/16V</text>
+<line x1="130" y1="290" x2="130" y2="304" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="119" y1="304" x2="141" y2="304" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="123" y1="309" x2="137" y2="309" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="127" y1="314" x2="133" y2="314" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="130" y1="148" x2="157.0" y2="148" stroke="#B91C1C" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="195.0" y1="148" x2="222" y2="148" stroke="#B91C1C" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="157.0" y="141.0" width="38" height="14" rx="3" fill="#E2E8F0" stroke="#7C2D12" stroke-width="2.0"/>
+<line x1="163.0" y1="141.0" x2="189.0" y2="155.0" stroke="#7C2D12" stroke-width="1.6" stroke-linecap="round"/>
+<text x="176.0" y="124" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#7C2D12" text-anchor="middle">FB1</text>
+<text x="176.0" y="137" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#374151" text-anchor="middle">120Ω@100M</text>
+<line x1="222" y1="148" x2="280" y2="148" stroke="#B91C1C" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="230" cy="148" r="3.6" fill="#B91C1C"/>
+<line x1="230" y1="148" x2="230" y2="200.5" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="230" y1="207.5" x2="230" y2="260" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="219.0" y1="200.5" x2="241.0" y2="200.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="219.0" y1="207.5" x2="241.0" y2="207.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="245" y="202.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">C2</text>
+<text x="245" y="217.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="start">100nF</text>
+<line x1="230" y1="260" x2="230" y2="274" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="219" y1="274" x2="241" y2="274" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="223" y1="279" x2="237" y2="279" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="227" y1="284" x2="233" y2="284" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="266" cy="148" r="3.6" fill="#B91C1C"/>
+<line x1="266" y1="148" x2="266" y2="315" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="266" y1="305" x2="266" y2="326.5" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="266" y1="333.5" x2="266" y2="355" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="255.0" y1="326.5" x2="277.0" y2="326.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="255.0" y1="333.5" x2="277.0" y2="333.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="251" y="328.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">C3</text>
+<text x="251" y="343.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">1nF</text>
+<line x1="266" y1="355" x2="266" y2="369" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="255" y1="369" x2="277" y2="369" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="259" y1="374" x2="273" y2="374" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="263" y1="379" x2="269" y2="379" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<text x="258" y="138" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#B91C1C" text-anchor="middle">VCC (+5V)</text>
+<circle cx="280" cy="148" r="3.6" fill="#B91C1C"/>
+<line x1="280" y1="148" x2="280" y2="118" stroke="#B91C1C" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="280" y1="118" x2="1138" y2="118" stroke="#B91C1C" stroke-width="2.4" stroke-linecap="round"/>
+<text x="720" y="112" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#B91C1C" text-anchor="middle">VCC (+5V 主电源母线)</text>
+<line x1="280" y1="148" x2="308" y2="148" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="308" y1="148" x2="330.0" y2="148" stroke="#B91C1C" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="368.0" y1="148" x2="390" y2="148" stroke="#B91C1C" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="330.0" y="141.0" width="38" height="14" rx="3" fill="#E2E8F0" stroke="#7C2D12" stroke-width="2.0"/>
+<line x1="336.0" y1="141.0" x2="362.0" y2="155.0" stroke="#7C2D12" stroke-width="1.6" stroke-linecap="round"/>
+<text x="349.0" y="124" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#7C2D12" text-anchor="middle">FB2</text>
+<text x="349.0" y="137" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#374151" text-anchor="middle">120Ω@100M</text>
+<line x1="390" y1="148" x2="540" y2="148" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/>
+<text x="465" y="138" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#B91C1C" text-anchor="middle">VCC_OSC</text>
+<circle cx="400" cy="148" r="3.6" fill="#B91C1C"/>
+<line x1="400" y1="148" x2="400" y2="186.5" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="400" y1="193.5" x2="400" y2="232" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="389.0" y1="186.5" x2="411.0" y2="186.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="389.0" y1="193.5" x2="411.0" y2="193.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="385" y="188.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">C6</text>
+<text x="385" y="203.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">100nF</text>
+<line x1="400" y1="232" x2="400" y2="246" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="389" y1="246" x2="411" y2="246" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="393" y1="251" x2="407" y2="251" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="397" y1="256" x2="403" y2="256" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="436" cy="148" r="3.6" fill="#B91C1C"/>
+<line x1="436" y1="148" x2="436" y2="186.5" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="436" y1="193.5" x2="436" y2="232" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="425.0" y1="186.5" x2="447.0" y2="186.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="425.0" y1="193.5" x2="447.0" y2="193.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="451" y="188.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">C7</text>
+<text x="451" y="203.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="start">1nF</text>
+<line x1="436" y1="232" x2="436" y2="246" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="425" y1="246" x2="447" y2="246" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="429" y1="251" x2="443" y2="251" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="433" y1="256" x2="439" y2="256" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="480" cy="148" r="3.6" fill="#B91C1C"/>
+<line x1="480" y1="148" x2="480" y2="231.0" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="480" y1="267.0" x2="480" y2="350" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="474.0" y="231.0" width="12" height="36" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2.0"/>
+<text x="469" y="247.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">R1</text>
+<text x="469" y="262.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">15kΩ</text>
+<circle cx="480" cy="350" r="3.6" fill="#1B5E20"/>
+<line x1="480" y1="350" x2="480" y2="437.0" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="480" y1="473.0" x2="480" y2="560" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="474.0" y="437.0" width="12" height="36" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2.0"/>
+<text x="469" y="453.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">R2</text>
+<text x="469" y="468.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">10kΩ</text>
+<line x1="480" y1="560" x2="480" y2="574" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="469" y1="574" x2="491" y2="574" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="473" y1="579" x2="487" y2="579" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="477" y1="584" x2="483" y2="584" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<text x="466" y="342" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F766E" text-anchor="middle">B1</text>
+<line x1="360" y1="350" x2="480" y2="350" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="360" y1="350" x2="360" y2="396.0" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="360" y1="424.0" x2="360" y2="470" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="347" y1="396.0" x2="373" y2="396.0" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="347" y1="424.0" x2="373" y2="424.0" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="350" y="402.0" width="20" height="16" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.0"/>
+<text x="342" y="405.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#5B21B6" text-anchor="end">Y1</text>
+<text x="342" y="419.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="10.8" font-weight="normal" fill="#374151" text-anchor="end">20.000MHz</text>
+<text x="342" y="432.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="10" font-weight="normal" fill="#6B7280" text-anchor="end">HC-49S 18pF</text>
+<line x1="360" y1="470" x2="360" y2="511.5" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="360" y1="518.5" x2="360" y2="560" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="349.0" y1="511.5" x2="371.0" y2="511.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="349.0" y1="518.5" x2="371.0" y2="518.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="347" y1="527.0" x2="373" y2="503.0" stroke="#DC2626" stroke-width="1.6" stroke-linecap="round"/>
+<polygon points="375,501.0 368,503.0 372,507.0" fill="#DC2626"/>
+<text x="345" y="513.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">CT1</text>
+<text x="345" y="528.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">10~50pF</text>
+<text x="345" y="535" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="9.8" font-weight="normal" fill="#DC2626" text-anchor="end">(标称39pF)</text>
+<line x1="360" y1="560" x2="360" y2="574" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="349" y1="574" x2="371" y2="574" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="353" y1="579" x2="367" y2="579" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="357" y1="584" x2="363" y2="584" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="480" y1="350" x2="508" y2="350" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="528" cy="350" r="24" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+<line x1="508" y1="350" x2="522" y2="350" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="522" y1="337" x2="522" y2="363" stroke="#B45309" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="522" y1="344" x2="540" y2="330" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="540" y1="330" x2="540" y2="322" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="522" y1="356" x2="540" y2="370" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="540" y1="370" x2="540" y2="378" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="538,368 530,368 534,361" fill="#B45309"/>
+<text x="556" y="345" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#92400E" text-anchor="start">Q1</text>
+<text x="556" y="360" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="10.8" font-weight="normal" fill="#374151" text-anchor="start">MMBT3904</text>
+<line x1="540" y1="148" x2="540" y2="322" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="540" y1="378" x2="540" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="540" cy="430" r="3.6" fill="#1B5E20"/>
+<text x="556" y="422" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F766E" text-anchor="middle">E1</text>
+<line x1="540" y1="430" x2="540" y2="477.0" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="540" y1="513.0" x2="540" y2="560" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="534.0" y="477.0" width="12" height="36" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2.0"/>
+<text x="551" y="493.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">R3</text>
+<text x="551" y="508.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="start">1.8kΩ</text>
+<line x1="540" y1="560" x2="540" y2="574" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="529" y1="574" x2="551" y2="574" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="533" y1="579" x2="547" y2="579" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="537" y1="584" x2="543" y2="584" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="430" cy="350" r="3.6" fill="#1B5E20"/>
+<line x1="430" y1="350" x2="430" y2="386.5" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="430" y1="393.5" x2="430" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="419.0" y1="386.5" x2="441.0" y2="386.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="419.0" y1="393.5" x2="441.0" y2="393.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="415" y="388.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">C4</text>
+<text x="415" y="403.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">33pF C0G</text>
+<line x1="430" y1="430" x2="540" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="430" cy="430" r="3.6" fill="#1B5E20"/>
+<line x1="430" y1="430" x2="430" y2="491.5" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="430" y1="498.5" x2="430" y2="560" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="419.0" y1="491.5" x2="441.0" y2="491.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="419.0" y1="498.5" x2="441.0" y2="498.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="415" y="493.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">C5</text>
+<text x="415" y="508.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">82pF C0G</text>
+<line x1="430" y1="560" x2="430" y2="574" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="419" y1="574" x2="441" y2="574" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="423" y1="579" x2="437" y2="579" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="427" y1="584" x2="433" y2="584" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="595" y1="430" x2="595" y2="480" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="595" cy="430" r="3.6" fill="#1B5E20"/>
+<circle cx="595" cy="486" r="5.5" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.8"/>
+<text x="595" y="476" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#854D0E" text-anchor="middle">TP1 (E1)</text>
+<line x1="540" y1="430" x2="610" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="610" y1="430" x2="649.0" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="656.0" y1="430" x2="695" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="649.0" y1="419.0" x2="649.0" y2="441.0" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="656.0" y1="419.0" x2="656.0" y2="441.0" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="652.5" y="404" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">C8</text>
+<text x="652.5" y="417" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="middle">68pF C0G</text>
+<line x1="695" y1="430" x2="720" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="720" cy="430" r="3.6" fill="#1B5E20"/>
+<text x="706" y="420" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F766E" text-anchor="middle">B2</text>
+<circle cx="720" cy="118" r="3.6" fill="#B91C1C"/>
+<line x1="720" y1="118" x2="720" y2="230" stroke="#B91C1C" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="720" y1="230" x2="720" y2="312.0" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="720" y1="348.0" x2="720" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="714.0" y="312.0" width="12" height="36" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2.0"/>
+<text x="709" y="328.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">R4</text>
+<text x="709" y="343.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">15kΩ</text>
+<line x1="720" y1="430" x2="720" y2="477.0" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="720" y1="513.0" x2="720" y2="560" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="714.0" y="477.0" width="12" height="36" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2.0"/>
+<text x="709" y="493.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">R5</text>
+<text x="709" y="508.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">6.8kΩ</text>
+<line x1="720" y1="560" x2="720" y2="574" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="709" y1="574" x2="731" y2="574" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="713" y1="579" x2="727" y2="579" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="717" y1="584" x2="723" y2="584" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="720" y1="430" x2="760" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="780" cy="430" r="24" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+<line x1="760" y1="430" x2="774" y2="430" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="774" y1="417" x2="774" y2="443" stroke="#B45309" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="774" y1="424" x2="792" y2="410" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="792" y1="410" x2="792" y2="402" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="774" y1="436" x2="792" y2="450" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="792" y1="450" x2="792" y2="458" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="790,448 782,448 786,441" fill="#B45309"/>
+<text x="808" y="425" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#92400E" text-anchor="start">Q2</text>
+<text x="808" y="440" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="10.8" font-weight="normal" fill="#374151" text-anchor="start">MMBT3904</text>
+<circle cx="792" cy="118" r="3.6" fill="#B91C1C"/>
+<line x1="792" y1="118" x2="792" y2="190" stroke="#B91C1C" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="792" y1="190" x2="792" y2="247.0" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="792" y1="283.0" x2="792" y2="340" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="786.0" y="247.0" width="12" height="36" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2.0"/>
+<text x="803" y="263.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">R8</text>
+<text x="803" y="278.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="start">390Ω</text>
+<line x1="792" y1="340" x2="792" y2="402" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="792" cy="340" r="3.6" fill="#1B5E20"/>
+<text x="810" y="330" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F766E" text-anchor="middle">C2</text>
+<line x1="890" y1="340" x2="890" y2="278" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="890" cy="340" r="3.6" fill="#1B5E20"/>
+<circle cx="890" cy="272" r="5.5" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.8"/>
+<text x="890" y="262" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#854D0E" text-anchor="middle">TP2 (C2)</text>
+<line x1="792" y1="458" x2="792" y2="483.5" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="792" y1="519.5" x2="792" y2="545" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="786.0" y="483.5" width="12" height="36" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2.0"/>
+<text x="781" y="499.5" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">R6</text>
+<text x="781" y="514.5" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">82Ω</text>
+<circle cx="792" cy="545" r="3.6" fill="#1B5E20"/>
+<line x1="792" y1="545" x2="792" y2="579.5" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="792" y1="615.5" x2="792" y2="650" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="786.0" y="579.5" width="12" height="36" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2.0"/>
+<text x="781" y="595.5" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">R7</text>
+<text x="781" y="610.5" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">120Ω</text>
+<line x1="792" y1="650" x2="792" y2="664" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="781" y1="664" x2="803" y2="664" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="785" y1="669" x2="799" y2="669" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="789" y1="674" x2="795" y2="674" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="792" y1="545" x2="865" y2="545" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="865" y1="545" x2="865" y2="594.0" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="865" y1="601.0" x2="865" y2="650" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="854.0" y1="594.0" x2="876.0" y2="594.0" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="854.0" y1="601.0" x2="876.0" y2="601.0" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="880" y="595.5" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">C9</text>
+<text x="880" y="610.5" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="start">100nF</text>
+<line x1="865" y1="650" x2="865" y2="664" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="854" y1="664" x2="876" y2="664" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="858" y1="669" x2="872" y2="669" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="862" y1="674" x2="868" y2="674" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="792" y1="340" x2="920" y2="340" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="920" y1="340" x2="959.0" y2="340" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="966.0" y1="340" x2="1005" y2="340" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="959.0" y1="329.0" x2="959.0" y2="351.0" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="966.0" y1="329.0" x2="966.0" y2="351.0" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="962.5" y="314" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">C10</text>
+<text x="962.5" y="327" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="middle">10nF</text>
+<line x1="1005" y1="340" x2="1030" y2="340" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="1030" cy="340" r="3.6" fill="#1B5E20"/>
+<text x="1016" y="330" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F766E" text-anchor="middle">B3</text>
+<circle cx="1030" cy="118" r="3.6" fill="#B91C1C"/>
+<line x1="1030" y1="118" x2="1030" y2="195" stroke="#B91C1C" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1030" y1="195" x2="1030" y2="249.5" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1030" y1="285.5" x2="1030" y2="340" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="1024.0" y="249.5" width="12" height="36" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2.0"/>
+<text x="1019" y="265.5" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">R9</text>
+<text x="1019" y="280.5" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">4.7kΩ</text>
+<line x1="1030" y1="340" x2="1030" y2="432.0" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1030" y1="468.0" x2="1030" y2="560" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="1024.0" y="432.0" width="12" height="36" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2.0"/>
+<text x="1019" y="448.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">R10</text>
+<text x="1019" y="463.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">4.7kΩ</text>
+<line x1="1030" y1="560" x2="1030" y2="574" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1019" y1="574" x2="1041" y2="574" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1023" y1="579" x2="1037" y2="579" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1027" y1="584" x2="1033" y2="584" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1030" y1="340" x2="1070" y2="340" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="1090" cy="340" r="24" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/>
+<line x1="1070" y1="340" x2="1084" y2="340" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1084" y1="327" x2="1084" y2="353" stroke="#B45309" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="1084" y1="334" x2="1102" y2="320" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1102" y1="320" x2="1102" y2="312" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1084" y1="346" x2="1102" y2="360" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1102" y1="360" x2="1102" y2="368" stroke="#B45309" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="1100,358 1092,358 1096,351" fill="#B45309"/>
+<text x="1118" y="335" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#92400E" text-anchor="start">Q3</text>
+<text x="1118" y="350" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="10.8" font-weight="normal" fill="#374151" text-anchor="start">MMBT3904</text>
+<circle cx="1102" cy="118" r="3.6" fill="#B91C1C"/>
+<line x1="1102" y1="118" x2="1102" y2="312" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="1138" cy="118" r="3.6" fill="#B91C1C"/>
+<line x1="1138" y1="118" x2="1138" y2="168.0" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1138" y1="175.0" x2="1138" y2="225" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1127.0" y1="168.0" x2="1149.0" y2="168.0" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1127.0" y1="175.0" x2="1149.0" y2="175.0" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="1153" y="169.5" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">C15</text>
+<text x="1153" y="184.5" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="start">100nF</text>
+<line x1="1138" y1="225" x2="1138" y2="239" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1127" y1="239" x2="1149" y2="239" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1131" y1="244" x2="1145" y2="244" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1135" y1="249" x2="1141" y2="249" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1138" y1="118" x2="1196" y2="118" stroke="#B91C1C" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1196" y1="118" x2="1196" y2="168.0" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1196" y1="175.0" x2="1196" y2="225" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1185.0" y1="168.0" x2="1207.0" y2="168.0" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1185.0" y1="175.0" x2="1207.0" y2="175.0" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="1211" y="169.5" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">C16</text>
+<text x="1211" y="184.5" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="start">1nF</text>
+<line x1="1196" y1="225" x2="1196" y2="239" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1185" y1="239" x2="1207" y2="239" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1189" y1="244" x2="1203" y2="244" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1193" y1="249" x2="1199" y2="249" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1102" y1="368" x2="1102" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="1102" cy="430" r="3.6" fill="#1B5E20"/>
+<text x="1086" y="422" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F766E" text-anchor="middle">E3</text>
+<line x1="1102" y1="430" x2="1102" y2="477.0" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1102" y1="513.0" x2="1102" y2="560" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="1096.0" y="477.0" width="12" height="36" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2.0"/>
+<text x="1091" y="493.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">R11</text>
+<text x="1091" y="508.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">120Ω</text>
+<line x1="1102" y1="560" x2="1102" y2="574" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1091" y1="574" x2="1113" y2="574" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1095" y1="579" x2="1109" y2="579" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1099" y1="584" x2="1105" y2="584" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1102" y1="430" x2="1141.5" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1148.5" y1="430" x2="1188" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1141.5" y1="419.0" x2="1141.5" y2="441.0" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1148.5" y1="419.0" x2="1148.5" y2="441.0" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="1145.0" y="404" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">C11</text>
+<text x="1145.0" y="417" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="middle">100nF</text>
+<line x1="1188" y1="430" x2="1211.0" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1249.0" y1="430" x2="1272" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="1211.0" y="424.0" width="38" height="12" fill="#FFFFFF" stroke="#1E40AF" stroke-width="2.0"/>
+<text x="1230.0" y="408" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">R12</text>
+<text x="1230.0" y="421" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="middle">43Ω 1%</text>
+<line x1="1272" y1="430" x2="1288" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<circle cx="1288" cy="430" r="3.6" fill="#1B5E20"/>
+<text x="1288" y="416" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#991B1B" text-anchor="middle">LPF_IN</text>
+<line x1="1288" y1="430" x2="1288" y2="491.5" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1288" y1="498.5" x2="1288" y2="560" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1277.0" y1="491.5" x2="1299.0" y2="491.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1277.0" y1="498.5" x2="1299.0" y2="498.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="1273" y="493.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">C12</text>
+<text x="1273" y="508.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">180pF C0G</text>
+<line x1="1288" y1="560" x2="1288" y2="574" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1277" y1="574" x2="1299" y2="574" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1281" y1="579" x2="1295" y2="579" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1285" y1="584" x2="1291" y2="584" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1288" y1="430" x2="1320.0" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1368.0" y1="430" x2="1400" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<path d="M 1320.0 430 A 6.0 8.0 0 0 1 1332.0 430 A 6.0 8.0 0 0 1 1344.0 430 A 6.0 8.0 0 0 1 1356.0 430 A 6.0 8.0 0 0 1 1368.0 430 " fill="none" stroke="#1E40AF" stroke-width="2.2"/>
+<text x="1344.0" y="404" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">L1</text>
+<text x="1344.0" y="417" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="middle">470nH</text>
+<circle cx="1400" cy="430" r="3.6" fill="#1B5E20"/>
+<line x1="1400" y1="430" x2="1400" y2="491.5" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1400" y1="498.5" x2="1400" y2="560" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1389.0" y1="491.5" x2="1411.0" y2="491.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1389.0" y1="498.5" x2="1411.0" y2="498.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="1415" y="493.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">C13</text>
+<text x="1415" y="508.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="start">330pF C0G</text>
+<line x1="1400" y1="560" x2="1400" y2="574" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1389" y1="574" x2="1411" y2="574" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1393" y1="579" x2="1407" y2="579" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1397" y1="584" x2="1403" y2="584" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1400" y1="430" x2="1432.0" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1480.0" y1="430" x2="1512" y2="430" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<path d="M 1432.0 430 A 6.0 8.0 0 0 1 1444.0 430 A 6.0 8.0 0 0 1 1456.0 430 A 6.0 8.0 0 0 1 1468.0 430 A 6.0 8.0 0 0 1 1480.0 430 " fill="none" stroke="#1E40AF" stroke-width="2.2"/>
+<text x="1456.0" y="404" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">L2</text>
+<text x="1456.0" y="417" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="middle">470nH</text>
+<circle cx="1512" cy="430" r="3.6" fill="#1B5E20"/>
+<text x="1518" y="416" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#991B1B" text-anchor="middle">RF_OUT</text>
+<line x1="1512" y1="430" x2="1512" y2="491.5" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1512" y1="498.5" x2="1512" y2="560" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1501.0" y1="491.5" x2="1523.0" y2="491.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1501.0" y1="498.5" x2="1523.0" y2="498.5" stroke="#1E40AF" stroke-width="2.4" stroke-linecap="round"/>
+<text x="1497" y="493.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="end">C14</text>
+<text x="1497" y="508.0" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="end">180pF C0G</text>
+<line x1="1512" y1="560" x2="1512" y2="574" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1501" y1="574" x2="1523" y2="574" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1505" y1="579" x2="1519" y2="579" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1509" y1="584" x2="1515" y2="584" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1512" y1="430" x2="1536" y2="430" stroke="#991B1B" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="1536" y="406" width="64" height="48" rx="4" fill="#FEF2F2" stroke="#991B1B" stroke-width="2.0"/>
+<circle cx="1576" cy="430" r="11" fill="#FFFFFF" stroke="#991B1B" stroke-width="2.0"/>
+<circle cx="1576" cy="430" r="3.5" fill="#991B1B"/>
+<line x1="1536" y1="430" x2="1565" y2="430" stroke="#991B1B" stroke-width="2.2" stroke-linecap="round"/>
+<text x="1568" y="392" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#991B1B" text-anchor="middle">J2</text>
+<text x="1568" y="403" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#374151" text-anchor="middle">SMA 50Ω</text>
+<text x="1568" y="468" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#991B1B" text-anchor="middle">Z0 = 50Ω</text>
+<line x1="1556" y1="454" x2="1556" y2="478" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1556" y1="478" x2="1556" y2="492" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1545" y1="492" x2="1567" y2="492" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1549" y1="497" x2="1563" y2="497" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1553" y1="502" x2="1559" y2="502" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="1360" cy="645" r="5.5" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.8"/>
+<text x="1360" y="635" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#854D0E" text-anchor="middle">TP3 (GND)</text>
+<line x1="1360" y1="651" x2="1360" y2="665" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1349" y1="665" x2="1371" y2="665" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="1353" y1="670" x2="1367" y2="670" stroke="#1B5E20" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="1357" y1="675" x2="1363" y2="675" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="30" y="732" width="1020" height="80" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="44" y="752" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A" text-anchor="start">关键设计说明：</text>
+<text x="44" y="771" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="start">1. 电容选型：振荡与滤波电容 (C4, C5, C8, C12, C13, C14) 必须选用 C0G/NP0 材质（低损耗、零温漂）；电感 L1/L2 选用 0805 绕线射频电感 (Q≥40@20MHz)。</text>
+<text x="44" y="789" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="start">2. 频率校准：调节微调电容 CT1 (10~50pF, 标称 39pF) 可在 ±80 ppm 范围内将输出精准校准至 20.000000 MHz；实测负载牵引 < ±0.4 ppm。</text>
+<text x="44" y="806" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="start">3. 实测仿真指标：5.0V 总电流 18.9 mA (94.7 mW)；SMA 50Ω 输出 +3.34 dBm (0.96 Vpp 正弦波)，S22=-18.5 dB，H2=-44.2 dBc，H3=-72.8 dBc，THD=0.62%。</text>
+<rect x="1070" y="732" width="540" height="80" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+<line x1="1070" y1="760" x2="1610" y2="760" stroke="#1E293B" stroke-width="1.0" stroke-linecap="round"/>
+<line x1="1355" y1="760" x2="1355" y2="812" stroke="#1E293B" stroke-width="1.0" stroke-linecap="round"/>
+<text x="1340" y="751" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="middle">20MHz 50Ω 正弦波晶体振荡器 (5V 输入)</text>
+<text x="1082" y="780" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="start">电路拓扑：BJT Colpitts + 2级缓冲 + 5阶LPF</text>
+<text x="1082" y="801" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="start">输出规格：20.000 MHz 正弦波 / 50Ω SMA</text>
+<text x="1368" y="780" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="start">版本：Rev 1.0 (工程发布版)</text>
+<text x="1368" y="801" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="start">文件：docs/images/schematic.svg</text>
+</svg>

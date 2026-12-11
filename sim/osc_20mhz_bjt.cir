@@ -36,7 +36,7 @@ C16     VCC      0       1n
 Q1      VCC_OSC  B1      E1      Q2N3904
 R1      VCC_OSC  B1      15k
 R2      B1       0       10k
-R3      E1       0       1.2k
+R3      E1       0       1.8k
 C4      B1       E1      33p
 C5      E1       0       82p
 
@@ -59,7 +59,7 @@ C8      E1       B2      68p
 Q2      C2       B2      E2      Q2N3904
 R4      VCC      B2      15k
 R5      B2       0       6.8k
-R6      E2       E2_MID  56
+R6      E2       E2_MID  82
 R7      E2_MID   0       120
 C9      E2_MID   0       100n
 R8      VCC      C2      390
@@ -78,13 +78,13 @@ R12     LPF_SRC  LPF_IN  43
 * ----------------------------
 * 5. 第四级: 5阶 50Ω 切比雪夫低通滤波器 (fc ~ 25MHz) + 50Ω SMA 负载
 * ----------------------------
-C12     LPF_IN   0       150p
+C12     LPF_IN   0       180p
 L1      LPF_IN   L1_R    470n
 R_L1    L1_R     LPF_MID 1.48
-C13     LPF_MID  0       270p
+C13     LPF_MID  0       330p
 L2      LPF_MID  L2_R    470n
 R_L2    L2_R     RF_OUT  1.48
-C14     RF_OUT   0       150p
+C14     RF_OUT   0       180p
 
 * 50Ω 射频负载 (J2 SMA 输出端)
 R_LOAD  RF_OUT   0       50
