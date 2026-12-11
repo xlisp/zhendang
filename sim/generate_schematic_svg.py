@@ -5,6 +5,7 @@
 """
 
 import os
+from xml.sax.saxutils import escape
 
 OUT_SVG = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "docs", "images", "schematic.svg"))
 os.makedirs(os.path.dirname(OUT_SVG), exist_ok=True)
@@ -28,7 +29,7 @@ class SchematicSVG:
     def text(self, x, y, txt, size=12, color="#111827", anchor="start", weight="normal"):
         self.add(
             f'<text x="{x}" y="{y}" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" '
-            f'font-size="{size}" font-weight="{weight}" fill="{color}" text-anchor="{anchor}">{txt}</text>'
+            f'font-size="{size}" font-weight="{weight}" fill="{color}" text-anchor="{anchor}">{escape(str(txt))}</text>'
         )
 
     def box_stage(self, x, y, w, h, title, fill="#F8FAFC", stroke="#94A3B8"):
@@ -464,7 +465,7 @@ def build():
            size=11, color="#334155")
     s.text(44, 789, "2. 频率校准：调节微调电容 CT1 (10~50pF, 标称 39pF) 可在 ±80 ppm 范围内将输出精准校准至 20.000000 MHz；实测负载牵引 < ±0.4 ppm。",
            size=11, color="#334155")
-    s.text(44, 806, "3. 实测仿真指标：5.0V 总电流 18.9 mA (94.7 mW)；SMA 50Ω 输出 +3.34 dBm (0.96 Vpp 正弦波)，S22=-18.5 dB，H2=-44.2 dBc，H3=-72.8 dBc，THD=0.62%。",
+    s.text(44, 806, "3. 实测仿真指标：5.0V 总电流 18.9 mA (94.7 mW)；SMA 50Ω 输出 +3.36 dBm (0.94 Vpp 正弦波)，S22=-18.5 dB，H2=-43.8 dBc，H3=-71.4 dBc，THD=0.64%。",
            size=11, color="#334155")
 
     # Engineering Title Block (Bottom-Right)

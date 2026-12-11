@@ -13,8 +13,8 @@
 | **电路拓扑** | BJT Colpitts + CE 缓冲 + EF 驱动 + 5 阶 50Ω LPF | 全分立 3 颗通用 `MMBT3904`（直插可用 `2N3904`） |
 | **供电电压 / 功耗** | **+5.0 V DC / 18.94 mA（94.7 mW）** | 双级磁珠（`FB1`/`FB2`）电源退耦隔离 |
 | **输出频率** | **20.0000 MHz** | 串联微调电容 `CT1`（10–50 pF）支持 **+199 ~ -27 ppm** 精准校准 |
-| **输出波形与电平** | **纯净正弦波，0.96 Vpp / +3.34 dBm @ 50Ω** | 开路（1MΩ 示波器）约 1.9 Vpp |
-| **谐波抑制与失真** | **H2 = -44.2 dBc，H3 = -72.8 dBc，THD = 0.618%** | 5 阶切比雪夫低通滤波器（40 MHz 抑制 -31.7 dB） |
+| **输出波形与电平** | **纯净正弦波，0.94 Vpp / +3.36 dBm @ 50Ω** | 开路（1MΩ 示波器）约 1.9 Vpp |
+| **谐波抑制与失真** | **H2 = -43.8 dBc，H3 = -71.4 dBc，THD = 0.644%** | 5 阶切比雪夫低通滤波器（40 MHz 抑制 -31.7 dB） |
 | **50Ω 端口匹配** | **$S_{22} = -18.5\text{ dB}$（VSWR = 1.27）** | SMA 边沿焊母座 + 1.35 mm 50Ω CPWG 共面波导 |
 | **起振安全裕量** | **6.9×**（$R_{neg} = -207.7\ \Omega$ vs $R_m = 30\ \Omega$） | 远超工业级 ≥5× 安全线，高低温可靠起振 |
 | **晶体激励功率** | **166.4 µW** | 低于 HC-49S 晶体 500 µW 限值 3 倍，长期老化率低 |
@@ -57,6 +57,7 @@ zhendang/
 
 - **详细电路设计与参数推导**：[docs/01-design-report.md](file:///home/ubuntu/cppro/zhendang/docs/01-design-report.md)
 - **完整 BOM 与关键器件选型**：[docs/02-bom.md](file:///home/ubuntu/cppro/zhendang/docs/02-bom.md)（CSV 导入表：[bom/bom.csv](file:///home/ubuntu/cppro/zhendang/bom/bom.csv)）
+- **动手采购清单（买什么怎么做）**：[docs/04-shopping-list.md](file:///home/ubuntu/cppro/zhendang/docs/04-shopping-list.md)
 - **PCB 布局规范与实测调试**：[docs/03-pcb-layout-and-debug-guide.md](file:///home/ubuntu/cppro/zhendang/docs/03-pcb-layout-and-debug-guide.md)
 
 ---
