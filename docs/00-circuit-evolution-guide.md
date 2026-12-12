@@ -355,6 +355,7 @@
 ### 下一步进阶阅读
 
 现在你已经完全看懂了整张原理图！如果还想继续深入：
+- **如果你熟悉编程 / Clojure / Lisp**：强烈推荐配合阅读 [00b-circuit-as-clojure-lisp.md](00b-circuit-as-clojure-lisp.md)（把整张原理图写成 `->` 线程宏流水线与可运行的 Clojure REPL 仿真代码！）
 - 想看精确的数学推导、负阻裕量与仿真波形曲线 → 阅读 [01-design-report.md](01-design-report.md)
 - 想亲手买齐元器件焊一块出来玩 → 阅读 [04-shopping-list.md](04-shopping-list.md) 与 [02-bom.md](02-bom.md)
 - 想了解 PCB 射频布线与上电拿示波器怎么一步步调 → 阅读 [03-pcb-layout-and-debug-guide.md](03-pcb-layout-and-debug-guide.md)

@@ -29,6 +29,7 @@ zhendang/
 ├── README.md                                  # 项目总览与快速上手指南（本文件）
 ├── docs/
 │   ├── 00-circuit-evolution-guide.md          # 零基础连环画指南：10 步从最简 LC 进化到完整 20MHz 振荡器
+│   ├── 00b-circuit-as-clojure-lisp.md         # Clojure / Lisp 程序员专享：用 -> 流水线与 EDN 看懂整张电路图
 │   ├── 01-design-report.md                    # 详细电路设计文档、数学推导与仿真结果分析
 │   ├── 02-bom.md                              # 完整 BOM 物料清单、选型红线与替代方案
 │   ├── 03-pcb-layout-and-debug-guide.md       # 2层射频 PCB 布局规范、上电点检与实测调试指南
@@ -46,7 +47,8 @@ zhendang/
 │   ├── osc_20mhz_bjt.asc                      # LTspice 图形原理图仿真工程
 │   ├── verify_oscillator.py                   # Python 完整直流/小信号/非线性时域+FFT 验证与绘图脚本
 │   ├── generate_schematic_svg.py              # 完整原理图 SVG 生成脚本
-│   └── generate_evolution_svgs.py             # 连环画式 9 步分步原理图 SVG 生成脚本
+│   ├── generate_evolution_svgs.py             # 连环画式 9 步分步原理图 SVG 生成脚本
+│   └── oscillator_model.clj                   # 纯 Clojure 可运行电路流水线与 EDN 网表教学模型
 └── hardware/
     └── kicad/
         ├── osc_20mhz_5v.kicad_pro             # KiCad 7/8 工程配置（含 RF_50R / Power 网络类）
@@ -60,6 +62,7 @@ zhendang/
 ## 文档导航
 
 - **【零基础必看】连环画 10 步看懂整张原理图（从最简 LC 起步）**：[docs/00-circuit-evolution-guide.md](docs/00-circuit-evolution-guide.md)
+- **【Clojure / Lisp 程序员专享】用 `->` 流水线与可运行 Clojure 代码看懂电路**：[docs/00b-circuit-as-clojure-lisp.md](docs/00b-circuit-as-clojure-lisp.md)（可运行模型：[sim/oscillator_model.clj](sim/oscillator_model.clj)）
 - **详细电路设计与参数推导**：[docs/01-design-report.md](docs/01-design-report.md)
 - **完整 BOM 与关键器件选型**：[docs/02-bom.md](docs/02-bom.md)（CSV 导入表：[bom/bom.csv](bom/bom.csv)）
 - **动手采购清单（买什么怎么做）**：[docs/04-shopping-list.md](docs/04-shopping-list.md)
