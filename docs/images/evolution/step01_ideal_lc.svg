@@ -5,19 +5,19 @@
 <rect x="10" y="64" width="1020" height="20" fill="#0F172A"/>
 <rect x="28" y="26" width="132" height="32" rx="16" fill="#F97316"/>
 <text x="94.0" y="47" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">第 1 集 / 共 10 集</text>
-<text x="176" y="44" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="start">起点：最简 LC 谐振回路（理想“电子秋千”）</text>
+<text x="176" y="44" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="19.5" font-weight="bold" fill="#FFFFFF" text-anchor="start">起点：最简 LC 谐振回路（理想“电子秋千”）</text>
 <text x="176" y="68" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#CBD5E1" text-anchor="start">你已经会的基础起点：电容 C 和电感 L 互相倒腾能量，但现实世界里它很快就会停下来</text>
-<rect x="34" y="106" width="560" height="340" rx="10" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="7,4"/>
-<rect x="46" y="94" width="430" height="24" rx="12" fill="#0284C7"/>
-<text x="261.0" y="110" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">起点电路：理想 LC 谐振回路（和 LC最简震荡电路.png 一样）</text>
-<line x1="130" y1="195" x2="130" y2="360" stroke="#1D4ED8" stroke-width="2.8" stroke-linecap="round"/>
-<line x1="500" y1="195" x2="500" y2="360" stroke="#1D4ED8" stroke-width="2.8" stroke-linecap="round"/>
-<line x1="130" y1="195" x2="311.0" y2="195" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="319.0" y1="195" x2="500" y2="195" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="311.0" y1="183.0" x2="311.0" y2="207.0" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
-<line x1="319.0" y1="183.0" x2="319.0" y2="207.0" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
-<text x="315.0" y="167" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">C（电容：存电场能）</text>
-<text x="315.0" y="181" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">像秋千荡到最高点的势能</text>
+<rect x="34" y="108" width="560" height="338" rx="10" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="7,4"/>
+<rect x="44" y="96" width="365.1" height="24" rx="12" fill="#0284C7"/>
+<text x="226.566" y="112" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">起点电路：理想 LC 谐振回路（和 LC最简震荡电路.png 一样）</text>
+<line x1="130" y1="198" x2="130" y2="360" stroke="#1D4ED8" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="500" y1="198" x2="500" y2="360" stroke="#1D4ED8" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="130" y1="198" x2="311.0" y2="198" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="319.0" y1="198" x2="500" y2="198" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="311.0" y1="186.0" x2="311.0" y2="210.0" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="319.0" y1="186.0" x2="319.0" y2="210.0" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
+<text x="315.0" y="170" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">C（电容：存电场能）</text>
+<text x="315.0" y="184" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748B" text-anchor="middle">像秋千荡到最高点的势能</text>
 <line x1="130" y1="360" x2="289.0" y2="360" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
 <line x1="341.0" y1="360" x2="500" y2="360" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
 <path d="M 289.0 360 A 6.5 9.5 0 0 1 302.0 360 A 6.5 9.5 0 0 1 315.0 360 A 6.5 9.5 0 0 1 328.0 360 A 6.5 9.5 0 0 1 341.0 360 " fill="none" stroke="#334155" stroke-width="2.4"/>
@@ -38,8 +38,8 @@
 <text x="815" y="422" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#B91C1C" text-anchor="middle">现实中的秋千有空气阻力，不持续推就会停！</text>
 <rect x="24" y="476" width="490.0" height="58" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
 <text x="38" y="497" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#065F46" text-anchor="start">本步搞定了什么</text>
-<text x="38" y="519" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="normal" fill="#064E3B" text-anchor="start">知道了 20MHz 振荡的物理本质：电容与电感互换能量，由 LC 决定节奏。</text>
+<text x="38" y="519" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#064E3B" text-anchor="start">知道了 20MHz 振荡的物理本质：电容与电感互换能量，由 LC 决定节奏。</text>
 <rect x="526.0" y="476" width="490.0" height="58" rx="8" fill="#FEF2F2" stroke="#F87171" stroke-width="1.5"/>
 <text x="540.0" y="497" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#991B1B" text-anchor="start">但还有个新麻烦（下一集解决）</text>
-<text x="540.0" y="519" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="normal" fill="#7F1D1D" text-anchor="start">导线和元件都有损耗电阻，波形几微秒就衰减到 0 —— 需要一个“自动推手”补能量！</text>
+<text x="540.0" y="519" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#7F1D1D" text-anchor="start">导线和元件都有损耗电阻，波形几微秒就衰减到 0 —— 需要一个“自动推手”补能量！</text>
 </svg>

@@ -1,131 +1,131 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="660" viewBox="0 0 1280 660">
 <rect width="100%" height="100%" fill="#F1F5F9"/>
-<rect x="10" y="10" width="1260" height="630" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="10" y="10" width="1260" height="640" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
 <rect x="10" y="10" width="1260" height="74" rx="12" fill="#0F172A"/>
 <rect x="10" y="64" width="1260" height="20" fill="#0F172A"/>
 <rect x="28" y="26" width="132" height="32" rx="16" fill="#F97316"/>
 <text x="94.0" y="47" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">第 5 集 / 共 10 集</text>
-<text x="176" y="44" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="start">请出第一位“保镖兼扩音器”：第二级共射缓冲放大级 Q2</text>
+<text x="176" y="44" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="19.5" font-weight="bold" fill="#FFFFFF" text-anchor="start">请出第一位“保镖兼扩音器”：第二级共射缓冲放大级 Q2</text>
 <text x="176" y="68" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#CBD5E1" text-anchor="start">用小电容 C8 轻轻取样，再用 Q2 隔离外部负载并把 20MHz 信号线性放大 3.2 倍</text>
 <rect x="34" y="96" width="16" height="10" rx="2" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>
 <text x="56" y="105" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#475569" text-anchor="start">上一步已有电路</text>
 <rect x="164" y="96" width="16" height="10" rx="2" fill="#FFF7ED" stroke="#DC2626" stroke-width="2"/>
 <text x="186" y="105" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#DC2626" text-anchor="start">本步新增电路</text>
-<rect x="34" y="130" width="260" height="395" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="7,4"/>
-<rect x="46" y="118" width="214" height="24" rx="12" fill="#64748B"/>
-<text x="153.0" y="134" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">第一级：Q1 晶体振荡（已完成）</text>
-<text x="164" y="210" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="14" font-weight="bold" fill="#5B21B6" text-anchor="middle">Y1 + CT1</text>
-<text x="164" y="234" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">C4 / C5 + R1 / R2 / R3</text>
-<text x="164" y="260" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="bold" fill="#92400E" text-anchor="middle">Q1 (MMBT3904)</text>
+<rect x="34" y="130" width="260" height="415" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="7,4"/>
+<rect x="44" y="118" width="199.5" height="24" rx="12" fill="#64748B"/>
+<text x="143.73000000000002" y="134" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">第一级：Q1 晶体振荡（已完成）</text>
+<text x="164" y="212" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="14" font-weight="bold" fill="#5B21B6" text-anchor="middle">Y1 + CT1</text>
+<text x="164" y="238" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">C4 / C5 + R1 / R2 / R3</text>
+<text x="164" y="264" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="bold" fill="#92400E" text-anchor="middle">Q1 (MMBT3904)</text>
 <rect x="64" y="295" width="200" height="72" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
 <text x="164" y="322" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#065F46" text-anchor="middle">输出精准 20.000 MHz</text>
 <text x="164" y="345" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#047857" text-anchor="middle">但娇气怕重负载，幅度较小</text>
-<line x1="264" y1="390" x2="315" y2="390" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
-<circle cx="294" cy="390" r="3.8" fill="#475569"/>
-<text x="280" y="378" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F766E" text-anchor="middle">E1</text>
-<rect x="315" y="122" width="480" height="428" rx="10" fill="#FFF7ED" stroke="#F97316" stroke-width="1.8" stroke-dasharray="7,4"/>
-<rect x="327" y="110" width="358" height="24" rx="12" fill="#EA580C"/>
-<text x="506.0" y="126" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">本步新增：第二级 Class-A 共射缓冲放大级（Q2）</text>
-<line x1="440" y1="148" x2="620" y2="148" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round"/>
-<text x="530" y="138" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#DC2626" text-anchor="middle">VCC (+5V)</text>
-<line x1="315" y1="390" x2="371.0" y2="390" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="379.0" y1="390" x2="435" y2="390" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="371.0" y1="378.0" x2="371.0" y2="402.0" stroke="#C2410C" stroke-width="2.6" stroke-linecap="round"/>
-<line x1="379.0" y1="378.0" x2="379.0" y2="402.0" stroke="#C2410C" stroke-width="2.6" stroke-linecap="round"/>
-<text x="375.0" y="362" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="middle">C8</text>
-<text x="375.0" y="376" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="middle">68pF C0G</text>
-<line x1="435" y1="390" x2="465" y2="390" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<circle cx="465" cy="390" r="3.8" fill="#DC2626"/>
-<text x="447" y="378" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#B91C1C" text-anchor="middle">B2</text>
-<circle cx="465" cy="148" r="3.8" fill="#DC2626"/>
-<line x1="465" y1="148" x2="465" y2="235" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="465" y1="235" x2="465" y2="294.5" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="465" y1="330.5" x2="465" y2="390" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<rect x="458.5" y="294.5" width="13" height="36" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.2"/>
-<text x="453" y="310.5" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="end">R4</text>
-<text x="453" y="325.5" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="end">15kΩ</text>
-<line x1="465" y1="390" x2="465" y2="441.0" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="465" y1="477.0" x2="465" y2="528" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<rect x="458.5" y="441.0" width="13" height="36" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.2"/>
-<text x="453" y="457.0" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="end">R5</text>
-<text x="453" y="472.0" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="end">6.8kΩ</text>
-<line x1="465" y1="528" x2="465" y2="540" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="454" y1="540" x2="476" y2="540" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="458" y1="545" x2="472" y2="545" stroke="#DC2626" stroke-width="2.0" stroke-linecap="round"/>
-<line x1="462" y1="550" x2="468" y2="550" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round"/>
-<line x1="465" y1="390" x2="520" y2="390" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<circle cx="541" cy="390" r="25" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.0"/>
-<line x1="520" y1="390" x2="534" y2="390" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="534" y1="376" x2="534" y2="404" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>
-<line x1="534" y1="384" x2="554" y2="369" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="554" y1="369" x2="554" y2="360" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="534" y1="396" x2="554" y2="411" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="554" y1="411" x2="554" y2="420" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<polygon points="552,409 543,409 547,402" fill="#DC2626"/>
-<text x="572" y="385" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="start">Q2</text>
-<text x="572" y="401" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="start">MMBT3904</text>
-<circle cx="554" cy="148" r="3.8" fill="#DC2626"/>
-<line x1="554" y1="148" x2="554" y2="185" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="554" y1="185" x2="554" y2="224.5" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="554" y1="260.5" x2="554" y2="300" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<rect x="547.5" y="224.5" width="13" height="36" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.2"/>
-<text x="566" y="240.5" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="start">R8</text>
-<text x="566" y="255.5" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="start">390Ω</text>
-<line x1="554" y1="300" x2="554" y2="360" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<circle cx="554" cy="300" r="3.8" fill="#DC2626"/>
-<text x="572" y="290" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#B91C1C" text-anchor="start">C2 (放大输出)</text>
-<line x1="554" y1="300" x2="745" y2="300" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="710" y1="300" x2="710" y2="240" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<circle cx="710" cy="300" r="3.8" fill="#DC2626"/>
-<circle cx="710" cy="235" r="5.5" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.8"/>
-<text x="710" y="255" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#854D0E" text-anchor="middle">TP2 (C2)</text>
-<line x1="554" y1="420" x2="554" y2="424.5" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="554" y1="460.5" x2="554" y2="465" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<rect x="547.5" y="424.5" width="13" height="36" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.2"/>
-<text x="542" y="440.5" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="end">R6</text>
-<text x="542" y="455.5" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="end">82Ω</text>
-<circle cx="554" cy="465" r="3.8" fill="#DC2626"/>
-<line x1="554" y1="465" x2="554" y2="478.5" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="554" y1="514.5" x2="554" y2="528" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<rect x="547.5" y="478.5" width="13" height="36" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.2"/>
-<text x="542" y="494.5" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="end">R7</text>
-<text x="542" y="509.5" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="end">120Ω</text>
-<line x1="554" y1="528" x2="554" y2="540" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="543" y1="540" x2="565" y2="540" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="547" y1="545" x2="561" y2="545" stroke="#DC2626" stroke-width="2.0" stroke-linecap="round"/>
-<line x1="551" y1="550" x2="557" y2="550" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round"/>
-<line x1="554" y1="465" x2="665" y2="465" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="665" y1="465" x2="665" y2="492.5" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="665" y1="500.5" x2="665" y2="528" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="653.0" y1="492.5" x2="677.0" y2="492.5" stroke="#C2410C" stroke-width="2.6" stroke-linecap="round"/>
-<line x1="653.0" y1="500.5" x2="677.0" y2="500.5" stroke="#C2410C" stroke-width="2.6" stroke-linecap="round"/>
-<text x="681" y="494.5" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="start">C9</text>
-<text x="681" y="509.5" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="start">100nF</text>
-<line x1="665" y1="528" x2="665" y2="540" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="654" y1="540" x2="676" y2="540" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="658" y1="545" x2="672" y2="545" stroke="#DC2626" stroke-width="2.0" stroke-linecap="round"/>
-<line x1="662" y1="550" x2="668" y2="550" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round"/>
-<rect x="822" y="126" width="426" height="178" rx="8" fill="#FFF7ED" stroke="#FB923C" stroke-width="1.5"/>
-<text x="834" y="146" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="start">每个新增零件的分工</text>
-<text x="834" y="164" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">• C8 (68pF)：隔直轻取样！只让 20MHz 交流过来，挡住直流；</text>
-<text x="834" y="181" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">  故意选小容量，像拿小勺舀一点汤，绝不惊动娇气的 Q1。</text>
-<text x="834" y="198" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">• R4 (15kΩ) + R5 (6.8kΩ)：给 Q2 喂直流偏置（B2=1.56V）。</text>
-<text x="834" y="215" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">• Q2 + R8 (390Ω)：经典共射放大器！基极小摆动变成集电极</text>
-<text x="834" y="232" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">  大电流摆动，流过 R8 变成 3.2 倍放大电压，从 C2 送出！</text>
-<rect x="822" y="322" width="426" height="224" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.5"/>
-<text x="834" y="342" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8" text-anchor="start">新手最懵的组合：为什么是 R6 + R7 // C9？</text>
-<text x="834" y="360" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">这叫“部分旁路负反馈”，是个超级聪明的工程设计：</text>
-<text x="834" y="377" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">1. 对直流电（0Hz）：C9 是断路 → 发射极总电阻 = R6+R7</text>
-<text x="834" y="394" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">   = 202Ω，稳稳固定 3.82mA 静态电流（C2 静态 3.52V）。</text>
-<text x="834" y="411" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">2. 对 20MHz 交流电：C9 是短路 → 把 R7 抄近道架空，</text>
-<text x="834" y="428" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">   交流只剩下 R6 = 82Ω！</text>
-<text x="834" y="445" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">3. 留着 82Ω 不全短路的好处：</text>
-<text x="834" y="462" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">   ① 放大倍数精准可控：Av ≈ R8 / R6 ≈ 3.2 倍且不失真</text>
-<text x="834" y="479" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">   ② 输入阻抗提高到 ~650Ω，对第一级 Q1 负担极轻！</text>
-<rect x="24" y="566" width="610.0" height="58" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
-<text x="38" y="587" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#065F46" text-anchor="start">本步搞定了什么</text>
-<text x="38" y="609" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="normal" fill="#064E3B" text-anchor="start">第一道保镖就位！信号放大 3.2 倍，且把前级晶振初步保护起来。</text>
-<rect x="646.0" y="566" width="610.0" height="58" rx="8" fill="#FEF2F2" stroke="#F87171" stroke-width="1.5"/>
-<text x="660.0" y="587" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#991B1B" text-anchor="start">但还有个新麻烦（下一集解决）</text>
-<text x="660.0" y="609" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="normal" fill="#7F1D1D" text-anchor="start">Q2 输出端 C2 内阻高达 390Ω（受 R8 限制），直接接 50Ω 射频负载会被瞬间压垮（电压暴跌 88%）！</text>
+<line x1="264" y1="372" x2="315" y2="372" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="294" cy="372" r="3.8" fill="#475569"/>
+<text x="280" y="360" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F766E" text-anchor="middle">E1</text>
+<rect x="315" y="126" width="480" height="434" rx="10" fill="#FFF7ED" stroke="#F97316" stroke-width="1.8" stroke-dasharray="7,4"/>
+<rect x="325" y="114" width="290.6" height="24" rx="12" fill="#EA580C"/>
+<text x="470.278" y="130" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">本步新增：第二级 Class-A 共射缓冲放大级 (Q2)</text>
+<line x1="440" y1="172" x2="620" y2="172" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round"/>
+<text x="530" y="162" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#DC2626" text-anchor="middle">VCC (+5V)</text>
+<line x1="315" y1="372" x2="371.0" y2="372" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="379.0" y1="372" x2="435" y2="372" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="371.0" y1="360.0" x2="371.0" y2="384.0" stroke="#C2410C" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="379.0" y1="360.0" x2="379.0" y2="384.0" stroke="#C2410C" stroke-width="2.6" stroke-linecap="round"/>
+<text x="375.0" y="344" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="middle">C8</text>
+<text x="375.0" y="358" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="middle">68pF C0G</text>
+<line x1="435" y1="372" x2="465" y2="372" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="465" cy="372" r="3.8" fill="#DC2626"/>
+<text x="447" y="360" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#B91C1C" text-anchor="middle">B2</text>
+<circle cx="465" cy="172" r="3.8" fill="#DC2626"/>
+<line x1="465" y1="172" x2="465" y2="235" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="465" y1="235" x2="465" y2="285.5" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="465" y1="321.5" x2="465" y2="372" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="458.5" y="285.5" width="13" height="36" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.2"/>
+<text x="453" y="301.5" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="end">R4</text>
+<text x="453" y="316.5" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="end">15kΩ</text>
+<line x1="465" y1="372" x2="465" y2="434.0" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="465" y1="470.0" x2="465" y2="532" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="458.5" y="434.0" width="13" height="36" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.2"/>
+<text x="453" y="450.0" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="end">R5</text>
+<text x="453" y="465.0" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="end">6.8kΩ</text>
+<line x1="465" y1="532" x2="465" y2="544" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="454" y1="544" x2="476" y2="544" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="458" y1="549" x2="472" y2="549" stroke="#DC2626" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="462" y1="554" x2="468" y2="554" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="465" y1="372" x2="520" y2="372" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="541" cy="372" r="25" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.0"/>
+<line x1="520" y1="372" x2="534" y2="372" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="534" y1="358" x2="534" y2="386" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>
+<line x1="534" y1="366" x2="554" y2="351" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="554" y1="351" x2="554" y2="342" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="534" y1="378" x2="554" y2="393" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="554" y1="393" x2="554" y2="402" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="552,391 543,391 547,384" fill="#DC2626"/>
+<text x="572" y="367" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="start">Q2</text>
+<text x="572" y="383" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#374151" text-anchor="start">MMBT3904</text>
+<circle cx="554" cy="172" r="3.8" fill="#DC2626"/>
+<line x1="554" y1="172" x2="554" y2="198" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="554" y1="198" x2="554" y2="226.0" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="554" y1="262.0" x2="554" y2="290" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="547.5" y="226.0" width="13" height="36" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.2"/>
+<text x="566" y="242.0" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="start">R8</text>
+<text x="566" y="257.0" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="start">390Ω</text>
+<line x1="554" y1="290" x2="554" y2="342" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="554" cy="290" r="3.8" fill="#DC2626"/>
+<text x="570" y="280" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#B91C1C" text-anchor="start">C2 (放大输出)</text>
+<line x1="554" y1="290" x2="765" y2="290" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="722" y1="290" x2="722" y2="236" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="722" cy="290" r="3.8" fill="#DC2626"/>
+<circle cx="722" cy="230" r="5.5" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.8"/>
+<text x="722" y="218" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#854D0E" text-anchor="middle">TP2 (C2)</text>
+<line x1="554" y1="402" x2="554" y2="414.0" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="554" y1="450.0" x2="554" y2="462" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="547.5" y="414.0" width="13" height="36" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.2"/>
+<text x="542" y="430.0" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="end">R6</text>
+<text x="542" y="445.0" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="end">82Ω</text>
+<circle cx="554" cy="462" r="3.8" fill="#DC2626"/>
+<line x1="554" y1="462" x2="554" y2="479.0" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="554" y1="515.0" x2="554" y2="532" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="547.5" y="479.0" width="13" height="36" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.2"/>
+<text x="542" y="495.0" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="end">R7</text>
+<text x="542" y="510.0" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="end">120Ω</text>
+<line x1="554" y1="532" x2="554" y2="544" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="543" y1="544" x2="565" y2="544" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="547" y1="549" x2="561" y2="549" stroke="#DC2626" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="551" y1="554" x2="557" y2="554" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="554" y1="462" x2="665" y2="462" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="665" y1="462" x2="665" y2="493.0" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="665" y1="501.0" x2="665" y2="532" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="653.0" y1="493.0" x2="677.0" y2="493.0" stroke="#C2410C" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="653.0" y1="501.0" x2="677.0" y2="501.0" stroke="#C2410C" stroke-width="2.6" stroke-linecap="round"/>
+<text x="681" y="495.0" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="start">C9</text>
+<text x="681" y="510.0" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11" font-weight="normal" fill="#B45309" text-anchor="start">100nF</text>
+<line x1="665" y1="532" x2="665" y2="544" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="654" y1="544" x2="676" y2="544" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="658" y1="549" x2="672" y2="549" stroke="#DC2626" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="662" y1="554" x2="668" y2="554" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="822" y="128" width="426" height="178" rx="8" fill="#FFF7ED" stroke="#FB923C" stroke-width="1.5"/>
+<text x="834" y="148" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="start">每个新增零件的分工</text>
+<text x="834" y="166" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">• C8 (68pF)：隔直轻取样！只让 20MHz 交流过来，挡住直流；</text>
+<text x="834" y="183" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">  故意选小容量，像拿小勺舀一点汤，绝不惊动娇气的 Q1。</text>
+<text x="834" y="200" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">• R4 (15kΩ) + R5 (6.8kΩ)：给 Q2 喂直流偏置（B2=1.56V）。</text>
+<text x="834" y="217" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">• Q2 + R8 (390Ω)：经典共射放大器！基极小摆动变成集电极</text>
+<text x="834" y="234" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">  大电流摆动，流过 R8 变成 3.2 倍放大电压，从 C2 送出！</text>
+<rect x="822" y="326" width="426" height="224" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.5"/>
+<text x="834" y="346" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8" text-anchor="start">新手最懵的组合：为什么是 R6 + R7 // C9？</text>
+<text x="834" y="364" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">这叫“部分旁路负反馈”，是个超级聪明的工程设计：</text>
+<text x="834" y="381" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">1. 对直流电（0Hz）：C9 是断路 → 发射极总电阻 = R6+R7</text>
+<text x="834" y="398" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">   = 202Ω，稳稳固定 3.82mA 静态电流（C2 静态 3.52V）。</text>
+<text x="834" y="415" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">2. 对 20MHz 交流电：C9 是短路 → 把 R7 抄近道架空，</text>
+<text x="834" y="432" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">   交流只剩下 R6 = 82Ω！</text>
+<text x="834" y="449" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">3. 留着 82Ω 不全短路的好处：</text>
+<text x="834" y="466" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">   ① 放大倍数精准可控：Av ≈ R8 / R6 ≈ 3.2 倍且不失真</text>
+<text x="834" y="483" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#334155" text-anchor="start">   ② 输入阻抗提高到 ~650Ω，对第一级 Q1 负担极轻！</text>
+<rect x="24" y="576" width="610.0" height="58" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+<text x="38" y="597" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#065F46" text-anchor="start">本步搞定了什么</text>
+<text x="38" y="619" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#064E3B" text-anchor="start">第一道保镖就位！信号放大 3.2 倍，且把前级晶振初步保护起来。</text>
+<rect x="646.0" y="576" width="610.0" height="58" rx="8" fill="#FEF2F2" stroke="#F87171" stroke-width="1.5"/>
+<text x="660.0" y="597" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#991B1B" text-anchor="start">但还有个新麻烦（下一集解决）</text>
+<text x="660.0" y="619" font-family="PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#7F1D1D" text-anchor="start">Q2 输出端 C2 内阻高达 390Ω（受 R8 限制），直接接 50Ω 射频负载会被瞬间压垮（电压暴跌 88%）！</text>
 </svg>

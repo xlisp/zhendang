@@ -18,7 +18,6 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 FONT = "PingFang SC, Hiragino Sans GB, WenQuanYi Micro Hei, Noto Sans CJK SC, Arial, sans-serif"
 
-# Color themes: "old" (existing circuit), "new" (newly added in this step), "pwr" (power rail)
 PALETTE = {
     "old": {
         "wire": "#475569",
@@ -49,6 +48,21 @@ PALETTE = {
 }
 
 
+def est_text_w(txt, font_size=12.0):
+    """Estimate rendered text width accurately for mixed CJK + ASCII."""
+    w = 0.0
+    for ch in str(txt):
+        if ord(ch) > 127:
+            w += font_size * 1.02
+        elif ch in "ijlI1.,:;|!()[] ":
+            w += font_size * 0.38
+        elif ch.isupper():
+            w += font_size * 0.68
+        else:
+            w += font_size * 0.56
+    return w
+
+
 class ComicSVG:
     def __init__(self, width, height, step_num, total_steps, title, subtitle):
         self.w = width
@@ -60,21 +74,16 @@ class ComicSVG:
         self.els.append(s)
 
     def _draw_frame(self, step_num, total_steps, title, subtitle):
-        # Outer card border
         self.add(f'<rect x="10" y="10" width="{self.w-20}" height="{self.h-20}" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>')
-        # Header banner
         self.add(f'<rect x="10" y="10" width="{self.w-20}" height="74" rx="12" fill="#0F172A"/>')
         self.add(f'<rect x="10" y="64" width="{self.w-20}" height="20" fill="#0F172A"/>')
-        # Step badge
         badge_w = 132
         self.add(f'<rect x="28" y="26" width="{badge_w}" height="32" rx="16" fill="#F97316"/>')
         self.text(28 + badge_w / 2, 47, f"第 {step_num} 集 / 共 {total_steps} 集", size=14, color="#FFFFFF", anchor="middle", weight="bold")
-        # Title & subtitle
-        self.text(176, 44, title, size=20, color="#FFFFFF", weight="bold")
+        self.text(176, 44, title, size=19.5, color="#FFFFFF", weight="bold")
         self.text(176, 68, subtitle, size=12.5, color="#CBD5E1")
 
     def legend_bar(self, x, y, show_old=True):
-        """Draw small legend showing Existing vs Newly Added."""
         cx = x
         if show_old:
             self.add(f'<rect x="{cx}" y="{y}" width="16" height="10" rx="2" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>')
@@ -86,20 +95,18 @@ class ComicSVG:
     def footer_bar(self, solved_text, next_text, next_is_final=False):
         y = self.h - 84
         half = (self.w - 60) / 2
-        # Left box: Solved
         self.add(f'<rect x="24" y="{y}" width="{half}" height="58" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>')
         self.text(38, y + 21, "本步搞定了什么", size=12.5, color="#065F46", weight="bold")
-        self.text(38, y + 43, solved_text, size=12, color="#064E3B")
-        # Right box: Next problem
+        self.text(38, y + 43, solved_text, size=11.8, color="#064E3B")
         rx = 36 + half
         if next_is_final:
             self.add(f'<rect x="{rx}" y="{y}" width="{half}" height="58" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>')
             self.text(rx + 14, y + 21, "下一步：合体验收！", size=12.5, color="#1D4ED8", weight="bold")
-            self.text(rx + 14, y + 43, next_text, size=12, color="#1E3A8A")
+            self.text(rx + 14, y + 43, next_text, size=11.8, color="#1E3A8A")
         else:
             self.add(f'<rect x="{rx}" y="{y}" width="{half}" height="58" rx="8" fill="#FEF2F2" stroke="#F87171" stroke-width="1.5"/>')
             self.text(rx + 14, y + 21, "但还有个新麻烦（下一集解决）", size=12.5, color="#991B1B", weight="bold")
-            self.text(rx + 14, y + 43, next_text, size=12, color="#7F1D1D")
+            self.text(rx + 14, y + 43, next_text, size=11.8, color="#7F1D1D")
 
     def text(self, x, y, txt, size=12, color="#111827", anchor="start", weight="normal"):
         self.add(
@@ -119,9 +126,9 @@ class ComicSVG:
         else:
             fill, stroke, badge_bg, badge_fg = "#F8FAFC", "#94A3B8", "#64748B", "#FFFFFF"
         self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="1.8" stroke-dasharray="7,4"/>')
-        bw = max(len(title) * 12 + 22, 100)
-        self.add(f'<rect x="{x+12}" y="{y-12}" width="{bw}" height="24" rx="12" fill="{badge_bg}"/>')
-        self.text(x + 12 + bw / 2, y + 4, title, size=11.8, color=badge_fg, anchor="middle", weight="bold")
+        bw = min(w - 20, max(est_text_w(title, 11.8) + 26, 92))
+        self.add(f'<rect x="{x+10}" y="{y-12}" width="{bw:.1f}" height="24" rx="12" fill="{badge_bg}"/>')
+        self.text(x + 10 + bw / 2, y + 4, title, size=11.5, color=badge_fg, anchor="middle", weight="bold")
 
     def callout(self, x, y, w, h, title, lines, bg="#FEFCE8", stroke="#EAB308", title_color="#854D0E"):
         self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{bg}" stroke="{stroke}" stroke-width="1.5"/>')
@@ -129,14 +136,21 @@ class ComicSVG:
         self.multiline_text(x + 12, y + 38, lines, size=11.2, color="#334155", lh=17)
 
     def pill(self, x, y, txt, bg="#DBEAFE", fg="#1E40AF", size=11):
-        pw = len(txt) * 8.5 + 16
-        self.add(f'<rect x="{x - pw/2}" y="{y - 13}" width="{pw}" height="20" rx="10" fill="{bg}"/>')
-        self.text(x, y + 1, txt, size=size, color=fg, anchor="middle", weight="bold")
+        pw = est_text_w(txt, size) + 20
+        self.add(f'<rect x="{x - pw/2:.1f}" y="{y - 13}" width="{pw:.1f}" height="21" rx="10.5" fill="{bg}"/>')
+        self.text(x, y + 1.5, txt, size=size, color=fg, anchor="middle", weight="bold")
 
     def wire(self, x1, y1, x2, y2, mode="old", color=None, width=2.2, dash=None):
         c = color or PALETTE[mode]["wire"]
         d = f' stroke-dasharray="{dash}"' if dash else ""
         self.add(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{c}" stroke-width="{width}" stroke-linecap="round"{d}/>')
+
+    def wire_v_bridge(self, x, y_top, y_cross, y_bot, mode="old", r=6):
+        """Vertical wire with a small semicircular hop over a horizontal wire at y_cross."""
+        c = PALETTE[mode]["wire"]
+        self.wire(x, y_top, x, y_cross - r, color=c)
+        self.add(f'<path d="M {x} {y_cross - r} A {r} {r} 0 0 1 {x} {y_cross + r}" fill="none" stroke="{c}" stroke-width="2.2"/>')
+        self.wire(x, y_cross + r, x, y_bot, color=c)
 
     def dot(self, x, y, mode="old", color=None, r=3.8):
         c = color or PALETTE[mode]["wire"]
@@ -295,9 +309,10 @@ class ComicSVG:
             self.text(xc + 8, ye + 2, "E", size=10.5, color=p["bjt"], weight="bold")
         return (xc, yc), (xc, ye)
 
-    def test_point(self, x, y, label):
+    def test_point(self, x, y, label, label_pos="bottom"):
         self.add(f'<circle cx="{x}" cy="{y}" r="5.5" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.8"/>')
-        self.text(x, y + 20, label, size=10.5, color="#854D0E", anchor="middle", weight="bold")
+        dy = -12 if label_pos == "top" else 20
+        self.text(x, y + dy, label, size=10.5, color="#854D0E", anchor="middle", weight="bold")
 
     def connector_2pin(self, x, y, ref, title, mode="new"):
         c = "#DC2626" if mode == "new" else "#1D4ED8"
@@ -324,7 +339,6 @@ class ComicSVG:
         self.gnd(x + 20, y + 46, mode=mode)
 
     def mini_wave(self, x, y, w, h, kind="pure", title="", color="#2563EB"):
-        """Draw a clean miniature oscilloscope waveform box."""
         self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1.4"/>')
         ym = y + h / 2 + 6
         self.add(f'<line x1="{x+8}" y1="{ym}" x2="{x+w-8}" y2="{ym}" stroke="#334155" stroke-width="1" stroke-dasharray="3,3"/>')
@@ -343,8 +357,6 @@ class ComicSVG:
                 val = math.exp(-3.2 * t) * math.sin(theta)
             elif kind == "distorted":
                 val = 0.85 * math.sin(theta) + 0.24 * math.sin(2 * theta - 0.5) - 0.08 * math.sin(3 * theta)
-            elif kind == "noisy":
-                val = 0.85 * math.sin(theta) + 0.16 * math.sin(17 * theta) + 0.1 * math.cos(29 * theta)
             else:
                 val = math.sin(theta)
             py = ym - val * amp
@@ -373,25 +385,19 @@ def gen_step01():
         "起点：最简 LC 谐振回路（理想“电子秋千”）",
         "你已经会的基础起点：电容 C 和电感 L 互相倒腾能量，但现实世界里它很快就会停下来"
     )
-    s.highlight_box(34, 106, 560, 340, "起点电路：理想 LC 谐振回路（和 LC最简震荡电路.png 一样）", mode="info")
+    s.highlight_box(34, 108, 560, 338, "起点电路：理想 LC 谐振回路（和 LC最简震荡电路.png 一样）", mode="info")
 
-    # Draw classic LC rectangle loop
-    xL, xR, yT, yB = 130, 500, 195, 360
+    xL, xR, yT, yB = 130, 500, 198, 360
     s.wire(xL, yT, xL, yB, color="#1D4ED8", width=2.8)
     s.wire(xR, yT, xR, yB, color="#1D4ED8", width=2.8)
-    # Top cap C
     s.cap_h(xL, xR, yT, "C（电容：存电场能）", "像秋千荡到最高点的势能", mode="old")
-    # Re-draw cap wires blue to match textbook feel
-    # Bottom inductor L
     s.ind_h(xL, xR, yB, "L（电感：存磁场能）", "像秋千冲过最低点的惯性动能", mode="old")
 
-    # Current arrow on left wire
     s.add(f'<polygon points="{xL},{288} {xL-7},{272} {xL+7},{272}" fill="#DC2626"/>')
     s.text(xL - 18, 282, "I", size=18, color="#DC2626", anchor="end", weight="bold")
     s.text(315, 268, "能量在 C 与 L 之间来回倒腾", size=13.5, color="#1E3A8A", anchor="middle", weight="bold")
     s.text(315, 290, "f = 1 / (2π√LC)  →  每秒来回 2000 万次 = 20 MHz", size=12, color="#475569", anchor="middle")
 
-    # Right side: Ideal vs Reality waveforms
     s.mini_wave(625, 114, 380, 130, kind="pure", title="理想世界（假设导线零电阻）：永远等幅振荡", color="#34D399")
     s.mini_wave(625, 266, 380, 130, kind="decay", title="现实世界（电感/导线有电阻 R）：能量耗光，迅速停振！", color="#F87171")
     s.text(815, 422, "现实中的秋千有空气阻力，不持续推就会停！", size=12.5, color="#B91C1C", anchor="middle", weight="bold")
@@ -414,7 +420,6 @@ def gen_step02():
     )
     s.legend_bar(34, 96, show_old=True)
 
-    # Left mini-diagram showing C splitting into C4 + C5
     s.callout(
         34, 126, 265, 175,
         "核心妙招：把 C 拆成两半！",
@@ -445,43 +450,35 @@ def gen_step02():
         bg="#FFF7ED", stroke="#FB923C", title_color="#C2410C"
     )
 
-    # Main schematic area
-    # Highlight box for NEW Q1 & split C4/C5
-    s.highlight_box(335, 122, 465, 390, "本步进化：Colpitts（电容三点式）正反馈核心", mode="new")
+    s.highlight_box(330, 122, 472, 390, "本步进化：Colpitts（电容三点式）正反馈核心", mode="new")
 
-    X_L = 420
-    X_C = 540
-    X_Q = 640
-    Y_B1 = 260
+    X_L = 415
+    X_C = 535
+    X_Q = 646
+    Y_B1 = 262
     Y_E1 = 365
     Y_GND = 465
 
-    # L (old, from Step 1)
     s.wire(X_L, Y_B1, X_C, Y_B1, mode="old")
     s.ind_v(X_L, Y_B1, Y_GND, "L", "谐振电感", side="left", mode="old")
     s.gnd(X_L, Y_GND, mode="old")
 
-    # C4 & C5 (new split!)
     s.dot(X_C, Y_B1, mode="new")
     s.cap_v(X_C, Y_B1, Y_E1, "C4", "33pF C0G", side="left", mode="new")
     s.dot(X_C, Y_E1, mode="new")
     s.cap_v(X_C, Y_E1, Y_GND, "C5", "82pF C0G", side="left", mode="new")
     s.gnd(X_C, Y_GND, mode="new")
 
-    # Q1 (new!)
     s.wire(X_C, Y_B1, X_Q, Y_B1, mode="new")
-    s.net_label(590, Y_B1 - 10, "B1（感知波峰）", mode="new")
+    s.net_label(580, Y_B1 - 16, "B1 (感知波峰)", mode="new")
     (q1_cx, q1_cy), (q1_ex, q1_ey) = s.npn(X_Q, Y_B1, "Q1", "MMBT3904", mode="new", show_pins=True)
-    # Collector up to +5V (with note)
-    s.vcc_arrow(q1_cx, q1_cy - 30, "+5V (电源)", mode="new")
-    s.wire(q1_cx, q1_cy - 30, q1_cx, q1_cy, color="#DC2626", width=2.2)
-    # Emitter to E1 node
+    s.vcc_arrow(q1_cx, q1_cy - 28, "+5V (电源)", mode="new")
+    s.wire(q1_cx, q1_cy - 28, q1_cx, q1_cy, color="#DC2626", width=2.2)
     s.wire(q1_ex, q1_ey, q1_ex, Y_E1, mode="new")
     s.wire(X_C, Y_E1, q1_ex, Y_E1, mode="new")
     s.dot(q1_ex, Y_E1, mode="new")
-    s.net_label(q1_ex + 12, Y_E1 + 5, "E1（发力推点）", mode="new", anchor="start")
+    s.net_label(q1_ex + 12, Y_E1 + 5, "E1 (发力推点)", mode="new", anchor="start")
 
-    # Right side explanation of why it oscillates
     s.callout(
         825, 130, 265, 225,
         "正反馈怎么让秋千永动？",
@@ -512,32 +509,31 @@ def gen_step02():
 # =============================================================================
 def gen_step03():
     s = ComicSVG(
-        1140, 630, 3, 10,
+        1140, 640, 3, 10,
         "给 Q1 配“直流工作餐”：加上偏置电阻 R1、R2、R3",
         "让三极管 Q1 预先微微导通（静态电流 0.73mA），随时能往大开也能往小关，通电立刻起振！"
     )
     s.legend_bar(34, 96, show_old=True)
 
-    # Schematic coordinates
-    Y_VCC = 148
-    Y_B1 = 305
-    Y_E1 = 395
-    Y_GND = 495
+    Y_VCC = 168
+    Y_B1 = 290
+    Y_E1 = 372
+    Y_GND = 502
 
-    X_L = 105
-    X_C = 225
-    X_BIAS = 355
-    X_Q = 430
+    X_L = 98
+    X_C = 215
+    X_BIAS = 350
+    X_Q = 432
 
-    # Highlight boxes for NEW bias resistors
-    s.highlight_box(292, 122, 126, 398, "新增：基极分压", mode="new")
-    s.highlight_box(436, 398, 155, 122, "新增：稳流电阻", mode="new")
+    # Highlight boxes with plenty of clearance for badges
+    s.highlight_box(282, 126, 128, 405, "新增：基极分压", mode="new")
+    s.highlight_box(436, 408, 152, 123, "新增：稳流电阻", mode="new")
 
-    # Top +5V bus
-    s.wire(310, Y_VCC, 510, Y_VCC, color="#DC2626", width=2.4)
-    s.text(320, Y_VCC - 10, "+5V 直流电源", size=12, color="#DC2626", weight="bold")
+    # Top +5V bus (cleanly below badge)
+    s.wire(300, Y_VCC, 515, Y_VCC, color="#DC2626", width=2.4)
+    s.text(448, Y_VCC - 10, "+5V 直流电源", size=12, color="#DC2626", anchor="middle", weight="bold")
 
-    # Existing L, C4, C5, Q1 (old)
+    # Existing L, C4, C5
     s.wire(X_L, Y_B1, X_BIAS, Y_B1, mode="old")
     s.ind_v(X_L, Y_B1, Y_GND, "L", "电感", side="left", mode="old")
     s.gnd(X_L, Y_GND, mode="old")
@@ -548,11 +544,12 @@ def gen_step03():
     s.cap_v(X_C, Y_E1, Y_GND, "C5", "82pF", side="left", mode="old")
     s.gnd(X_C, Y_GND, mode="old")
 
-    # NEW R1, R2
+    # NEW R1 & R2 (R2 cleanly below Y_E1 with bridge hop over E1 wire!)
     s.dot(X_BIAS, Y_VCC, mode="new")
     s.res_v(X_BIAS, Y_VCC, Y_B1, "R1", "15kΩ", side="left", mode="new")
     s.dot(X_BIAS, Y_B1, mode="new")
-    s.res_v(X_BIAS, Y_B1, Y_GND, "R2", "10kΩ", side="left", mode="new")
+    s.wire_v_bridge(X_BIAS, Y_B1, Y_E1, 402, mode="new")
+    s.res_v(X_BIAS, 402, Y_GND, "R2", "10kΩ", side="left", mode="new")
     s.gnd(X_BIAS, Y_GND, mode="new")
 
     # Q1 (old)
@@ -568,13 +565,12 @@ def gen_step03():
     s.res_v(q1_ex, Y_E1, Y_GND, "R3", "1.8kΩ", side="right", mode="new")
     s.gnd(q1_ex, Y_GND, mode="new")
 
-    # DC operating point pills
-    s.pill(X_BIAS + 38, Y_B1 - 24, "B1 ≈ 1.98V", bg="#FEE2E2", fg="#991B1B")
-    s.pill(q1_ex + 56, Y_E1 - 12, "E1 ≈ 1.32V (0.73mA)", bg="#FEE2E2", fg="#991B1B")
+    # DC operating point pills (cleanly positioned!)
+    s.pill(X_BIAS + 42, Y_B1 - 24, "B1 ≈ 1.98V", bg="#FEE2E2", fg="#991B1B")
+    s.pill(q1_ex + 76, Y_E1 - 10, "E1 ≈ 1.32V (0.73mA)", bg="#FEE2E2", fg="#991B1B")
 
-    # Right side: Key beginner rule "DC vs AC"
     s.callout(
-        628, 122, 480, 180,
+        626, 126, 482, 182,
         "这 3 颗电阻各自干啥用？",
         [
             "• R1 (15kΩ) + R2 (10kΩ)：分压器！把 5V 分成 2.0V 喂给基极 B1，",
@@ -588,7 +584,7 @@ def gen_step03():
     )
 
     s.callout(
-        628, 322, 480, 178,
+        626, 326, 482, 182,
         "新手必背心法：直流与交流“各走各的道”！",
         [
             "为什么这么多电阻电容混在一起不打架？因为它们眼里世界不同：",
@@ -613,49 +609,50 @@ def gen_step03():
 # =============================================================================
 def gen_step04():
     s = ComicSVG(
-        1140, 635, 4, 10,
+        1140, 640, 4, 10,
         "换上“超级音叉”：石英晶振 Y1 + 微调旋钮 CT1（第一级核心完工！）",
         "把普通电感 L 换成 20.000MHz 石英晶振 Y1，并串联微调电容 CT1 精调频率至小数点后多位"
     )
     s.legend_bar(34, 96, show_old=True)
 
-    Y_VCC = 148
-    Y_B1 = 295
-    Y_E1 = 390
-    Y_GND = 500
+    Y_VCC = 154
+    Y_B1 = 285
+    Y_E1 = 372
+    Y_GND = 502
 
-    X_XTAL = 185
-    X_C = 310
-    X_BIAS = 425
-    X_Q = 485
+    X_XTAL = 175
+    X_C = 325
+    X_BIAS = 435
+    X_Q = 492
 
-    # Highlight box for NEW Y1 + CT1
-    s.highlight_box(42, 240, 200, 285, "新增：超级音叉 + 调音钮", mode="new")
+    # Highlight box for NEW Y1 + CT1 (clean gap before C4/C5 labels!)
+    s.highlight_box(34, 232, 192, 298, "新增：超级音叉 + 调音钮", mode="new")
 
     # Top +5V
-    s.wire(390, Y_VCC, 560, Y_VCC, color="#991B1B", width=2.2)
-    s.text(475, Y_VCC - 10, "+5V (VCC_OSC)", size=12, color="#991B1B", anchor="middle", weight="bold")
+    s.wire(398, Y_VCC, 565, Y_VCC, color="#991B1B", width=2.2)
+    s.text(482, Y_VCC - 10, "+5V (VCC_OSC)", size=12, color="#991B1B", anchor="middle", weight="bold")
 
     # NEW Y1 + CT1
     s.wire(X_XTAL, Y_B1, X_C, Y_B1, mode="new")
-    s.xtal_v(X_XTAL, Y_B1, 400, "Y1", "20.000MHz", "HC-49S 18pF", side="left", mode="new")
-    s.cap_v(X_XTAL, 400, Y_GND, "CT1", "10~50pF", side="left", trimmer=True, mode="new")
-    s.text(X_XTAL - 16, 478, "(标称39pF)", size=10, color="#DC2626", anchor="end", weight="bold")
+    s.xtal_v(X_XTAL, Y_B1, 395, "Y1", "20.000MHz", "HC-49S 18pF", side="left", mode="new")
+    s.cap_v(X_XTAL, 395, Y_GND, "CT1", "10~50pF", side="left", trimmer=True, mode="new")
+    s.text(X_XTAL - 16, 475, "(标称39pF)", size=10, color="#DC2626", anchor="end", weight="bold")
     s.gnd(X_XTAL, Y_GND, mode="new")
 
-    # Old C4, C5
+    # Old C4, C5 (plenty of room from dashed box!)
     s.dot(X_C, Y_B1, mode="old")
     s.cap_v(X_C, Y_B1, Y_E1, "C4", "33pF C0G", side="left", mode="old")
     s.dot(X_C, Y_E1, mode="old")
     s.cap_v(X_C, Y_E1, Y_GND, "C5", "82pF C0G", side="left", mode="old")
     s.gnd(X_C, Y_GND, mode="old")
 
-    # Old R1, R2
+    # Old R1, R2 (R2 cleanly below Y_E1!)
     s.wire(X_C, Y_B1, X_BIAS, Y_B1, mode="old")
     s.dot(X_BIAS, Y_VCC, color="#991B1B")
     s.res_v(X_BIAS, Y_VCC, Y_B1, "R1", "15kΩ", side="left", mode="old")
     s.dot(X_BIAS, Y_B1, mode="old")
-    s.res_v(X_BIAS, Y_B1, Y_GND, "R2", "10kΩ", side="left", mode="old")
+    s.wire_v_bridge(X_BIAS, Y_B1, Y_E1, 402, mode="old")
+    s.res_v(X_BIAS, 402, Y_GND, "R2", "10kΩ", side="left", mode="old")
     s.gnd(X_BIAS, Y_GND, mode="old")
     s.net_label(X_BIAS - 16, Y_B1 - 10, "B1", mode="old")
 
@@ -672,13 +669,12 @@ def gen_step04():
     s.gnd(q1_ex, Y_GND, mode="old")
 
     # TP1 test point
-    s.wire(q1_ex, Y_E1, 610, Y_E1, mode="new")
-    s.wire(610, Y_E1, 610, 445, mode="new")
-    s.test_point(610, 450, "TP1 (E1)")
+    s.wire(q1_ex, Y_E1, 612, Y_E1, mode="new")
+    s.wire(612, Y_E1, 612, 442, mode="new")
+    s.test_point(612, 448, "TP1 (E1)", label_pos="bottom")
 
-    # Right explanation panels
     s.callout(
-        662, 122, 446, 175,
+        662, 126, 446, 175,
         "为什么晶振 Y1 能直接替代电感 L？",
         [
             "• 物理奥秘：石英晶体在 20.000MHz 附近刚好表现为一颗",
@@ -691,7 +687,7 @@ def gen_step04():
     )
 
     s.callout(
-        662, 314, 446, 195,
+        662, 318, 446, 196,
         "为什么要串联微调电容 CT1 (10~50pF)？",
         [
             "• 晶振出厂标定要求配 18pF 负载电容才会正好震在 20.0000MHz。",
@@ -717,38 +713,38 @@ def gen_step04():
 # =============================================================================
 def gen_step05():
     s = ComicSVG(
-        1280, 650, 5, 10,
+        1280, 660, 5, 10,
         "请出第一位“保镖兼扩音器”：第二级共射缓冲放大级 Q2",
         "用小电容 C8 轻轻取样，再用 Q2 隔离外部负载并把 20MHz 信号线性放大 3.2 倍"
     )
     s.legend_bar(34, 96, show_old=True)
 
-    # Left: Compact Stage 1 block (already learned!)
-    s.highlight_box(34, 130, 260, 395, "第一级：Q1 晶体振荡（已完成）", mode="old")
-    s.text(164, 210, "Y1 + CT1", size=14, color="#5B21B6", anchor="middle", weight="bold")
-    s.text(164, 234, "C4 / C5 + R1 / R2 / R3", size=12, color="#475569", anchor="middle")
-    s.text(164, 260, "Q1 (MMBT3904)", size=13, color="#92400E", anchor="middle", weight="bold")
+    # Left: Compact Stage 1 block
+    s.highlight_box(34, 130, 260, 415, "第一级：Q1 晶体振荡（已完成）", mode="old")
+    s.text(164, 212, "Y1 + CT1", size=14, color="#5B21B6", anchor="middle", weight="bold")
+    s.text(164, 238, "C4 / C5 + R1 / R2 / R3", size=12, color="#475569", anchor="middle")
+    s.text(164, 264, "Q1 (MMBT3904)", size=13, color="#92400E", anchor="middle", weight="bold")
     s.add('<rect x="64" y="295" width="200" height="72" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>')
     s.text(164, 322, "输出精准 20.000 MHz", size=12.5, color="#065F46", anchor="middle", weight="bold")
     s.text(164, 345, "但娇气怕重负载，幅度较小", size=11.5, color="#047857", anchor="middle")
-    s.wire(264, 390, 315, 390, mode="old")
-    s.dot(294, 390, mode="old")
-    s.net_label(280, 378, "E1", mode="old")
+    s.wire(264, 372, 315, 372, mode="old")
+    s.dot(294, 372, mode="old")
+    s.net_label(280, 360, "E1", mode="old")
 
     # NEW Stage 2 Highlight Box
-    s.highlight_box(315, 122, 480, 428, "本步新增：第二级 Class-A 共射缓冲放大级（Q2）", mode="new")
+    s.highlight_box(315, 126, 480, 434, "本步新增：第二级 Class-A 共射缓冲放大级 (Q2)", mode="new")
 
-    Y_VCC = 148
-    Y_B2 = 390
-    Y_C2 = 300
-    Y_E2M = 465
-    Y_GND = 528
+    Y_VCC = 172
+    Y_B2 = 372
+    Y_C2 = 290
+    Y_E2M = 462
+    Y_GND = 532
 
     X_B2 = 465
     X_Q2 = 520
     X_C9 = 665
 
-    # VCC rail for Stage 2
+    # VCC rail cleanly below badge
     s.wire(440, Y_VCC, 620, Y_VCC, color="#DC2626", width=2.4)
     s.text(530, Y_VCC - 10, "VCC (+5V)", size=12, color="#DC2626", anchor="middle", weight="bold")
 
@@ -771,17 +767,17 @@ def gen_step05():
 
     # R8 Collector load
     s.dot(q2_cx, Y_VCC, mode="new")
-    s.wire(q2_cx, Y_VCC, q2_cx, 185, color="#DC2626")
-    s.res_v(q2_cx, 185, Y_C2, "R8", "390Ω", side="right", mode="new")
+    s.wire(q2_cx, Y_VCC, q2_cx, 198, color="#DC2626")
+    s.res_v(q2_cx, 198, Y_C2, "R8", "390Ω", side="right", mode="new")
     s.wire(q2_cx, Y_C2, q2_cx, q2_cy, mode="new")
     s.dot(q2_cx, Y_C2, mode="new")
-    s.net_label(q2_cx + 18, Y_C2 - 10, "C2 (放大输出)", mode="new", anchor="start")
+    s.net_label(q2_cx + 16, Y_C2 - 10, "C2 (放大输出)", mode="new", anchor="start")
 
-    # TP2 on C2
-    s.wire(q2_cx, Y_C2, 745, Y_C2, mode="new")
-    s.wire(710, Y_C2, 710, 240, mode="new")
-    s.dot(710, Y_C2, mode="new")
-    s.test_point(710, 235, "TP2 (C2)")
+    # TP2 on C2 (label cleanly ABOVE!)
+    s.wire(q2_cx, Y_C2, 765, Y_C2, mode="new")
+    s.wire(722, Y_C2, 722, 236, mode="new")
+    s.dot(722, Y_C2, mode="new")
+    s.test_point(722, 230, "TP2 (C2)", label_pos="top")
 
     # Emitter R6, R7, C9
     s.res_v(q2_ex, q2_ey, Y_E2M, "R6", "82Ω", side="left", mode="new")
@@ -792,9 +788,8 @@ def gen_step05():
     s.cap_v(X_C9, Y_E2M, Y_GND, "C9", "100nF", side="right", mode="new")
     s.gnd(X_C9, Y_GND, mode="new")
 
-    # Right explanation boxes
     s.callout(
-        822, 126, 426, 178,
+        822, 128, 426, 178,
         "每个新增零件的分工",
         [
             "• C8 (68pF)：隔直轻取样！只让 20MHz 交流过来，挡住直流；",
@@ -807,7 +802,7 @@ def gen_step05():
     )
 
     s.callout(
-        822, 322, 426, 224,
+        822, 326, 426, 224,
         "新手最懵的组合：为什么是 R6 + R7 // C9？",
         [
             "这叫“部分旁路负反馈”，是个超级聪明的工程设计：",
@@ -834,78 +829,68 @@ def gen_step05():
 # =============================================================================
 def gen_step06():
     s = ComicSVG(
-        1280, 640, 6, 10,
+        1280, 645, 6, 10,
         "请出“大力士搬运工”：第三级射极跟随器 Q3",
         "电压不放大（1:1 紧跟），但把输出驱动力暴增 100 倍，输出内阻从 390Ω 降到仅 6Ω！"
     )
     s.legend_bar(34, 96, show_old=True)
 
-    # Left: Compact Stages 1 & 2
-    s.highlight_box(34, 134, 290, 385, "前两级（已完成）", mode="old")
-    s.add('<rect x="56" y="176" width="246" height="80" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>')
-    s.text(179, 206, "第一级：Q1 晶体振荡", size=13, color="#166534", anchor="middle", weight="bold")
-    s.text(179, 232, "20.000MHz 精准频率源", size=11.5, color="#15803D", anchor="middle")
-    s.wire(179, 256, 179, 292, mode="old")
-    s.add('<polygon points="179,296 173,285 185,285" fill="#475569"/>')
-    s.add('<rect x="56" y="298" width="246" height="96" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>')
-    s.text(179, 326, "第二级：Q2 共射放大级", size=13, color="#1E40AF", anchor="middle", weight="bold")
-    s.text(179, 350, "放大 3.2×，隔离第一级", size=11.5, color="#1D4ED8", anchor="middle")
-    s.text(179, 374, "痛点：输出内阻高达 390Ω", size=11.5, color="#B91C1C", anchor="middle", weight="bold")
+    s.highlight_box(34, 134, 290, 392, "前两级（已完成）", mode="old")
+    s.add('<rect x="56" y="178" width="246" height="80" rx="8" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>')
+    s.text(179, 208, "第一级：Q1 晶体振荡", size=13, color="#166534", anchor="middle", weight="bold")
+    s.text(179, 234, "20.000MHz 精准频率源", size=11.5, color="#15803D", anchor="middle")
+    s.wire(179, 258, 179, 294, mode="old")
+    s.add('<polygon points="179,298 173,287 185,287" fill="#475569"/>')
+    s.add('<rect x="56" y="300" width="246" height="96" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>')
+    s.text(179, 328, "第二级：Q2 共射放大级", size=13, color="#1E40AF", anchor="middle", weight="bold")
+    s.text(179, 352, "放大 3.2×，隔离第一级", size=11.5, color="#1D4ED8", anchor="middle")
+    s.text(179, 376, "痛点：输出内阻高达 390Ω", size=11.5, color="#B91C1C", anchor="middle", weight="bold")
 
-    # Connection out from C2
-    Y_C2 = 310
+    Y_C2 = 315
     s.wire(302, Y_C2, 355, Y_C2, mode="old")
     s.net_label(332, Y_C2 - 12, "C2", mode="old")
 
-    # NEW Stage 3 Highlight Box
-    s.highlight_box(355, 122, 435, 412, "本步新增：第三级 Class-A 射极跟随器（Q3）", mode="new")
+    s.highlight_box(355, 126, 438, 412, "本步新增：第三级 Class-A 射极跟随器 (Q3)", mode="new")
 
-    Y_VCC = 148
-    Y_B3 = 310
-    Y_E3 = 405
-    Y_GND = 502
+    Y_VCC = 172
+    Y_B3 = 315
+    Y_E3 = 408
+    Y_GND = 508
 
-    X_B3 = 505
-    X_Q3 = 570
+    X_B3 = 500
+    X_Q3 = 562
 
-    # VCC rail
-    s.wire(470, Y_VCC, 660, Y_VCC, color="#DC2626", width=2.4)
-    s.text(565, Y_VCC - 10, "VCC (+5V)", size=12, color="#DC2626", anchor="middle", weight="bold")
+    s.wire(468, Y_VCC, 650, Y_VCC, color="#DC2626", width=2.4)
+    s.text(558, Y_VCC - 10, "VCC (+5V)", size=12, color="#DC2626", anchor="middle", weight="bold")
 
-    # C10 coupling
-    s.cap_h(355, 465, Y_B3, "C10", "10nF", mode="new")
-    s.wire(465, Y_B3, X_B3, Y_B3, mode="new")
+    s.cap_h(355, 462, Y_B3, "C10", "10nF", mode="new")
+    s.wire(462, Y_B3, X_B3, Y_B3, mode="new")
     s.dot(X_B3, Y_B3, mode="new")
     s.net_label(X_B3 - 18, Y_B3 - 12, "B3", mode="new")
 
-    # R9, R10
     s.dot(X_B3, Y_VCC, mode="new")
-    s.wire(X_B3, Y_VCC, X_B3, 195, color="#DC2626")
-    s.res_v(X_B3, 195, Y_B3, "R9", "4.7kΩ", side="left", mode="new")
+    s.wire(X_B3, Y_VCC, X_B3, 210, color="#DC2626")
+    s.res_v(X_B3, 210, Y_B3, "R9", "4.7kΩ", side="left", mode="new")
     s.res_v(X_B3, Y_B3, Y_GND, "R10", "4.7kΩ", side="left", mode="new")
     s.gnd(X_B3, Y_GND, mode="new")
 
-    # Q3
     s.wire(X_B3, Y_B3, X_Q3, Y_B3, mode="new")
     (q3_cx, q3_cy), (q3_ex, q3_ey) = s.npn(X_Q3, Y_B3, "Q3", "MMBT3904", mode="new")
     s.dot(q3_cx, Y_VCC, mode="new")
     s.wire(q3_cx, Y_VCC, q3_cx, q3_cy, color="#DC2626", width=2.2)
 
-    # E3 + R11
     s.wire(q3_ex, q3_ey, q3_ex, Y_E3, mode="new")
     s.dot(q3_ex, Y_E3, mode="new")
     s.res_v(q3_ex, Y_E3, Y_GND, "R11", "120Ω", side="left", mode="new")
     s.gnd(q3_ex, Y_GND, mode="new")
-    s.wire(q3_ex, Y_E3, 760, Y_E3, mode="new")
-    s.net_label(705, Y_E3 - 12, "E3 (强力输出)", mode="new")
+    s.wire(q3_ex, Y_E3, 768, Y_E3, mode="new")
+    s.net_label(700, Y_E3 - 12, "E3 (强力输出)", mode="new")
 
-    # Pills for Q3 DC bias
-    s.pill(X_B3 + 48, Y_B3 - 26, "B3 = 2.50V", bg="#FEE2E2", fg="#991B1B")
-    s.pill(q3_ex + 78, Y_E3 + 28, "E3 = 1.61V (13.4mA!)", bg="#FEE2E2", fg="#991B1B")
+    s.pill(X_B3 + 46, Y_B3 - 26, "B3 = 2.50V", bg="#FEE2E2", fg="#991B1B")
+    s.pill(q3_ex + 102, Y_E3 + 28, "E3 = 1.61V (13.4mA!)", bg="#FEE2E2", fg="#991B1B")
 
-    # Right explanation panels
     s.callout(
-        815, 126, 435, 200,
+        815, 128, 435, 200,
         "什么是“射极跟随器”？（对比 Q2 秒懂）",
         [
             "• 仔细看接线：Q2 是从集电极 C 输出，Q3 是从发射极 E 输出！",
@@ -920,7 +905,7 @@ def gen_step06():
     )
 
     s.callout(
-        815, 344, 435, 185,
+        815, 346, 435, 185,
         "买一送一的巨大红利：双重防火墙！",
         [
             "• 现在从晶振 Y1 到外界输出，中间隔着 Q2 和 Q3 两道保镖。",
@@ -944,19 +929,18 @@ def gen_step06():
 # =============================================================================
 def gen_step07():
     s = ComicSVG(
-        1200, 600, 7, 10,
+        1200, 610, 7, 10,
         "隔直 + 凑齐 50Ω 标准射频门面：串联 C11 与 R12",
         "只加 2 颗小零件：C11 拦住直流电压，R12 (43Ω) 与 Q3 内阻 (6Ω) 刚好凑出射频界通用标准 50Ω！"
     )
     s.legend_bar(34, 96, show_old=True)
 
-    Y_VCC = 148
-    Y_B3 = 275
-    Y_E3 = 365
-    Y_GND = 465
+    Y_VCC = 172
+    Y_B3 = 290
+    Y_E3 = 372
+    Y_GND = 475
 
-    # Existing Q3 stage (old)
-    s.highlight_box(34, 122, 340, 378, "第三级前半部：Q3 射极跟随器（已有）", mode="old")
+    s.highlight_box(34, 126, 340, 382, "第三级前半部：Q3 射极跟随器（已有）", mode="old")
     s.wire(110, Y_VCC, 275, Y_VCC, color="#991B1B", width=2.2)
     s.text(192, Y_VCC - 10, "VCC (+5V)", size=11.5, color="#991B1B", anchor="middle", weight="bold")
     s.wire(56, Y_B3, 130, Y_B3, mode="old")
@@ -974,23 +958,20 @@ def gen_step07():
     s.res_v(q3_ex, Y_E3, Y_GND, "R11", "120Ω", side="left", mode="old")
     s.gnd(q3_ex, Y_GND, mode="old")
     s.wire(q3_ex, Y_E3, 395, Y_E3, mode="old")
-    s.net_label(320, Y_E3 - 12, "E3 (1.61V DC + 20MHz)", mode="old")
+    s.net_label(312, Y_E3 - 12, "E3 (1.61V DC + 20MHz)", mode="old")
 
-    # NEW C11 + R12 Highlight Box
-    s.highlight_box(395, 250, 350, 235, "本步新增：隔直 + 50Ω 阻抗匹配", mode="new")
-    s.cap_h(410, 540, Y_E3, "C11", "100nF (隔直)", mode="new")
-    s.res_h(540, 710, Y_E3, "R12", "43Ω 1% (匹配)", mode="new")
-    s.wire(710, Y_E3, 775, Y_E3, mode="new")
-    s.net_label(760, Y_E3 - 14, "LPF_IN", mode="new")
+    s.highlight_box(395, 255, 360, 235, "本步新增：隔直 + 50Ω 阻抗匹配", mode="new")
+    s.cap_h(410, 535, Y_E3, "C11", "100nF (隔直)", mode="new")
+    s.res_h(535, 695, Y_E3, "R12", "43Ω 1% (匹配)", mode="new")
+    s.wire(695, Y_E3, 745, Y_E3, mode="new")
+    s.net_label(722, Y_E3 - 14, "LPF_IN", mode="new")
 
-    # Math callout directly below C11 + R12
-    s.add('<rect x="415" y="405" width="310" height="62" rx="8" fill="#FEF2F2" stroke="#F87171" stroke-width="1.4"/>')
-    s.text(570, 428, "精准凑出 50Ω 射频源内阻：", size=12, color="#991B1B", anchor="middle", weight="bold")
-    s.text(570, 452, "Q3 内阻 (~6Ω) + R12 (43Ω) ≈ 49~50Ω！", size=13, color="#DC2626", anchor="middle", weight="bold")
+    s.add('<rect x="415" y="412" width="320" height="62" rx="8" fill="#FEF2F2" stroke="#F87171" stroke-width="1.4"/>')
+    s.text(575, 435, "精准凑出 50Ω 射频源内阻：", size=12, color="#991B1B", anchor="middle", weight="bold")
+    s.text(575, 459, "Q3 内阻 (~6Ω) + R12 (43Ω) ≈ 49~50Ω！", size=13, color="#DC2626", anchor="middle", weight="bold")
 
-    # Right side: Why we still need Step 8 (waveform is distorted!)
     s.callout(
-        785, 126, 382, 162,
+        782, 128, 386, 162,
         "为什么要拼命凑成 50Ω？",
         [
             "• 射频界的示波器、频谱仪、同轴线缆、天线",
@@ -1002,8 +983,8 @@ def gen_step07():
         bg="#EFF6FF", stroke="#60A5FA", title_color="#1D4ED8"
     )
 
-    s.mini_wave(785, 306, 382, 148, kind="distorted", title="此刻测到的波形：怎么歪歪扭扭不够圆润？", color="#FB923C")
-    s.text(976, 476, "原因：Q1 自限幅自带 40MHz 二次谐波 (-13 dBc) 等杂质！", size=11.5, color="#B91C1C", anchor="middle", weight="bold")
+    s.mini_wave(782, 308, 386, 150, kind="distorted", title="此刻测到的波形：怎么歪歪扭扭不够圆润？", color="#FB923C")
+    s.text(975, 480, "原因：Q1 自限幅自带 40MHz 二次谐波 (-13 dBc) 等杂质！", size=11.5, color="#B91C1C", anchor="middle", weight="bold")
 
     s.footer_bar(
         "去掉了直流分量，并且精准配齐了射频标准的 50Ω 输出内阻！",
@@ -1017,31 +998,30 @@ def gen_step07():
 # =============================================================================
 def gen_step08():
     s = ComicSVG(
-        1320, 640, 8, 10,
+        1340, 645, 8, 10,
         "装上“高频筛子”：第四级 5 阶 50Ω 低通滤波器 + SMA 插座",
         "用 3 颗电容 + 2 颗电感组成 π-π 滤波器：放行 20MHz 正弦波，把 40MHz/60MHz 杂波全部拦杀！"
     )
     s.legend_bar(34, 96, show_old=True)
 
-    Y_RF = 335
-    Y_GND = 465
+    Y_RF = 338
+    Y_GND = 466
 
-    # Left: Existing C11 + R12 feeding in
-    s.highlight_box(34, 248, 255, 165, "来自第三级 Q3（已有）", mode="old")
-    s.cap_h(48, 152, Y_RF, "C11", "100nF", mode="old")
-    s.res_h(152, 268, Y_RF, "R12", "43Ω 1%", mode="old")
-    s.wire(268, Y_RF, 325, Y_RF, mode="old")
+    s.highlight_box(30, 250, 248, 165, "来自第三级 Q3（已有）", mode="old")
+    s.cap_h(44, 146, Y_RF, "C11", "100nF", mode="old")
+    s.res_h(146, 260, Y_RF, "R12", "43Ω 1%", mode="old")
+    s.wire(260, Y_RF, 300, Y_RF, mode="old")
 
-    # NEW Stage 4 Highlight Box
-    s.highlight_box(310, 198, 635, 325, "本步新增：第四级 5 阶 50Ω 切比雪夫低通滤波器 + SMA 射频输出", mode="new")
+    # NEW Stage 4 Highlight Box (generous pitch so zero label collisions!)
+    s.highlight_box(296, 198, 666, 336, "本步新增：第四级 5 阶 50Ω 切比雪夫低通滤波器 + SMA 射频输出", mode="new")
 
-    X_C12 = 365
-    X_C13 = 515
-    X_C14 = 665
+    X_C12 = 396
+    X_C13 = 542
+    X_C14 = 688
 
-    s.wire(310, Y_RF, X_C12, Y_RF, mode="new")
+    s.wire(296, Y_RF, X_C12, Y_RF, mode="new")
     s.dot(X_C12, Y_RF, mode="new")
-    s.net_label(X_C12 - 4, Y_RF - 24, "LPF_IN", mode="new")
+    s.net_label(X_C12, Y_RF - 24, "LPF_IN", mode="new")
     s.cap_v(X_C12, Y_RF, Y_GND, "C12", "180pF C0G", side="left", mode="new")
     s.gnd(X_C12, Y_GND, mode="new")
 
@@ -1053,28 +1033,24 @@ def gen_step08():
     s.ind_h(X_C13, X_C14, Y_RF, "L2", "470nH (Q≥40)", mode="new")
     s.dot(X_C14, Y_RF, mode="new")
     s.net_label(X_C14 + 4, Y_RF - 24, "RF_OUT", mode="new")
-    s.cap_v(X_C14, Y_RF, Y_GND, "C14", "180pF C0G", side="left", mode="new")
+    s.cap_v(X_C14, Y_RF, Y_GND, "C14", "180pF C0G", side="right", mode="new")
     s.gnd(X_C14, Y_GND, mode="new")
 
-    # SMA Connector J2
-    s.wire(X_C14, Y_RF, 760, Y_RF, color="#DC2626", width=2.6)
-    s.sma_connector(760, Y_RF, "J2", "SMA 50Ω", mode="new")
+    s.wire(X_C14, Y_RF, 815, Y_RF, color="#DC2626", width=2.6)
+    s.sma_connector(815, Y_RF, "J2", "SMA 50Ω", mode="new")
 
-    # TP3 GND
-    s.test_point(868, 452, "TP3 (GND)")
-    s.gnd(868, 458, mode="new")
+    s.test_point(912, 456, "TP3 (GND)", label_pos="bottom")
+    s.gnd(912, 462, mode="new")
 
-    # Quick intuition labels inside filter box
-    s.pill(440, 260, "电感 L：拦高频杂波！", bg="#FEF3C7", fg="#92400E")
-    s.pill(515, 506, "电容 C：把高频杂波直接排进地线 GND！", bg="#FEE2E2", fg="#991B1B")
+    s.pill(542, 260, "电感 L1 / L2：像减速带，专门拦住高频杂波！", bg="#FEF3C7", fg="#92400E")
+    s.pill(555, 512, "电容 C12 / C13 / C14：把高频杂波直接排进地线 GND！", bg="#FEE2E2", fg="#991B1B")
 
-    # Top strip: Before vs After waveform comparison
-    s.mini_wave(972, 118, 315, 130, kind="distorted", title="滤波前 (LPF_IN)：歪斜波 H2=-13 dBc", color="#FB923C")
-    s.add('<text x="1130" y="274" font-family="' + FONT + '" font-size="14" font-weight="bold" fill="#059669" text-anchor="middle">⬇ 经过 5 阶 23MHz 低通筛子 ⬇</text>')
-    s.mini_wave(972, 288, 315, 130, kind="pure", title="滤波后 (SMA 输出)：纯净正弦波 THD=0.64%!", color="#34D399")
+    s.mini_wave(990, 120, 320, 130, kind="distorted", title="滤波前 (LPF_IN)：歪斜波 H2=-13 dBc", color="#FB923C")
+    s.text(1150, 276, "⬇ 经过 5 阶 23MHz 低通筛子 ⬇", size=13.5, color="#059669", anchor="middle", weight="bold")
+    s.mini_wave(990, 290, 320, 130, kind="pure", title="滤波后 (SMA 输出)：纯净正弦波 THD=0.64%!", color="#34D399")
 
     s.callout(
-        972, 434, 315, 96,
+        990, 436, 320, 98,
         "筛子过滤成绩单（截止 23MHz）",
         [
             "• 20MHz 基波：轻松过关 (-0.58 dB)",
@@ -1096,93 +1072,90 @@ def gen_step08():
 # =============================================================================
 def gen_step09():
     s = ComicSVG(
-        1360, 645, 9, 10,
+        1360, 650, 9, 10,
         "最后一块拼图：建“净水厂与隔音墙”（双级磁珠电源滤波网络）",
         "这也是现实工程原理图看起来零件最多的地方！搞懂这 10 颗滤波件，你就能一眼看穿任何射频电路图"
     )
     s.legend_bar(34, 96, show_old=True)
 
-    # Top Power Filtering Zones (NEW!)
-    s.highlight_box(30, 128, 360, 290, "新增①：5V 入口净水厂 (J1, C1, FB1, C2, C3)", mode="new")
-    s.highlight_box(412, 128, 320, 240, "新增②：Q1 专属静音房 (FB2, C6, C7)", mode="new")
-    s.highlight_box(1025, 128, 305, 240, "新增③：Q3 随身小水壶 (C15, C16)", mode="new")
+    s.highlight_box(30, 130, 362, 286, "新增①：5V 入口净水厂 (J1,C1,FB1,C2,C3)", mode="new")
+    s.highlight_box(414, 130, 322, 248, "新增②：Q1 专属静音房 (FB2,C6,C7)", mode="new")
+    s.highlight_box(1026, 130, 304, 248, "新增③：Q3 随身水壶 (C15,C16)", mode="new")
 
-    Y_P = 205
-    Y_MAIN = 165
+    Y_MAIN = 170
+    Y_P = 222
 
     # Zone 1: J1 + C1 + FB1 + C2 + C3
-    (p1x, p1y), (p2x, p2y) = s.connector_2pin(46, 185, "J1", "5V DC", mode="new")
+    (p1x, p1y), (p2x, p2y) = s.connector_2pin(46, 202, "J1", "5V DC", mode="new")
     s.wire(p1x, p1y, 148, p1y, color="#DC2626", width=2.4)
     s.net_label(125, p1y - 10, "+5V_IN", mode="new")
     s.wire(p2x, p2y, 118, p2y, mode="new")
-    s.wire(118, p2y, 118, 355, mode="new")
-    s.gnd(118, 355, mode="new")
+    s.wire(118, p2y, 118, 358, mode="new")
+    s.gnd(118, 358, mode="new")
 
     s.dot(148, Y_P, mode="new")
-    s.cap_v(148, Y_P, 355, "C1", "10µF 大水缸", side="right", mode="new")
-    s.gnd(148, 355, mode="new")
+    s.cap_v(148, Y_P, 358, "C1", "10µF 大水缸", side="right", mode="new")
+    s.gnd(148, 358, mode="new")
 
     s.ind_h(148, 260, Y_P, "FB1", "磁珠 120Ω", bead=True, mode="new")
-    s.wire(260, Y_P, 385, Y_P, color="#DC2626", width=2.4)
+    s.wire(260, Y_P, 386, Y_P, color="#DC2626", width=2.4)
 
     s.dot(280, Y_P, mode="new")
-    s.cap_v(280, Y_P, 315, "C2", "100nF", side="right", mode="new")
-    s.gnd(280, 315, mode="new")
+    s.cap_v(280, Y_P, 322, "C2", "100nF", side="right", mode="new")
+    s.gnd(280, 322, mode="new")
 
-    s.dot(355, Y_P, mode="new")
-    s.wire(355, Y_P, 355, 325, mode="new")
-    s.cap_v(355, 325, 385, "C3", "1nF", side="left", mode="new")
-    s.gnd(355, 385, mode="new")
+    s.dot(356, Y_P, mode="new")
+    s.wire(356, Y_P, 356, 330, mode="new")
+    s.cap_v(356, 330, 386, "C3", "1nF", side="left", mode="new")
+    s.gnd(356, 386, mode="new")
 
     # Branch VCC main bus upward to Y_MAIN
-    s.dot(385, Y_P, mode="new")
-    s.wire(385, Y_P, 385, Y_MAIN, color="#DC2626", width=2.6)
-    s.wire(385, Y_MAIN, 1255, Y_MAIN, color="#DC2626", width=2.6)
-    s.net_label(860, Y_MAIN - 10, "VCC (+5V 主电源母线)", mode="new")
+    s.dot(386, Y_P, mode="new")
+    s.wire(386, Y_P, 386, Y_MAIN, color="#DC2626", width=2.6)
+    s.wire(386, Y_MAIN, 1256, Y_MAIN, color="#DC2626", width=2.6)
+    s.net_label(865, Y_MAIN - 10, "VCC (+5V 主电源母线)", mode="new")
 
     # Zone 2: FB2 + C6 + C7 -> VCC_OSC
-    s.wire(385, Y_P, 440, Y_P, color="#DC2626", width=2.4)
-    s.ind_h(440, 550, Y_P, "FB2", "磁珠 120Ω", bead=True, mode="new")
-    s.wire(550, Y_P, 695, Y_P, color="#DC2626", width=2.4)
-    s.net_label(635, Y_P - 12, "VCC_OSC", mode="new")
+    s.wire(386, Y_P, 444, Y_P, color="#DC2626", width=2.4)
+    s.ind_h(444, 554, Y_P, "FB2", "磁珠 120Ω", bead=True, mode="new")
+    s.wire(554, Y_P, 696, Y_P, color="#DC2626", width=2.4)
+    s.net_label(638, Y_P - 12, "VCC_OSC", mode="new")
 
-    s.dot(575, Y_P, mode="new")
-    s.cap_v(575, Y_P, 315, "C6", "100nF", side="left", mode="new")
-    s.gnd(575, 315, mode="new")
-    s.dot(640, Y_P, mode="new")
-    s.cap_v(640, Y_P, 315, "C7", "1nF", side="right", mode="new")
-    s.gnd(640, 315, mode="new")
+    s.dot(578, Y_P, mode="new")
+    s.cap_v(578, Y_P, 326, "C6", "100nF", side="left", mode="new")
+    s.gnd(578, 326, mode="new")
+    s.dot(642, Y_P, mode="new")
+    s.cap_v(642, Y_P, 326, "C7", "1nF", side="right", mode="new")
+    s.gnd(642, 326, mode="new")
 
     # Feed down to Stage 1
-    s.wire(695, Y_P, 695, 420, color="#DC2626", width=2.4)
-    s.add('<polygon points="695,425 689,414 701,414" fill="#DC2626"/>')
+    s.wire(696, Y_P, 696, 424, color="#DC2626", width=2.4)
+    s.add('<polygon points="696,428 690,417 702,417" fill="#DC2626"/>')
 
     # Feed down to Stage 2
-    s.dot(865, Y_MAIN, mode="new")
-    s.wire(865, Y_MAIN, 865, 420, color="#DC2626", width=2.4)
-    s.add('<polygon points="865,425 859,414 871,414" fill="#DC2626"/>')
+    s.dot(868, Y_MAIN, mode="new")
+    s.wire(868, Y_MAIN, 868, 424, color="#DC2626", width=2.4)
+    s.add('<polygon points="868,428 862,417 874,417" fill="#DC2626"/>')
 
     # Zone 3: C15 + C16 -> Stage 3
-    s.dot(1135, Y_MAIN, mode="new")
-    s.cap_v(1135, Y_MAIN, 295, "C15", "100nF", side="left", mode="new")
-    s.gnd(1135, 295, mode="new")
-    s.dot(1205, Y_MAIN, mode="new")
-    s.cap_v(1205, Y_MAIN, 295, "C16", "1nF", side="right", mode="new")
-    s.gnd(1205, 295, mode="new")
-    s.dot(1080, Y_MAIN, mode="new")
-    s.wire(1080, Y_MAIN, 1080, 420, color="#DC2626", width=2.4)
-    s.add('<polygon points="1080,425 1074,414 1086,414" fill="#DC2626"/>')
+    s.dot(1138, Y_MAIN, mode="new")
+    s.cap_v(1138, Y_MAIN, 304, "C15", "100nF", side="left", mode="new")
+    s.gnd(1138, 304, mode="new")
+    s.dot(1210, Y_MAIN, mode="new")
+    s.cap_v(1210, Y_MAIN, 304, "C16", "1nF", side="right", mode="new")
+    s.gnd(1210, 304, mode="new")
+    s.dot(1082, Y_MAIN, mode="new")
+    s.wire(1082, Y_MAIN, 1082, 424, color="#DC2626", width=2.4)
+    s.add('<polygon points="1082,428 1076,417 1088,417" fill="#DC2626"/>')
 
-    # Bottom: Existing 4 stages shown as clean summary blocks
     def stage_card(x, w, title, sub, current, fill, stroke, tc):
-        s.add(f'<rect x="{x}" y="428" width="{w}" height="106" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="1.8"/>')
-        s.text(x + w / 2, 456, title, size=13, color=tc, anchor="middle", weight="bold")
-        s.text(x + w / 2, 480, sub, size=11.2, color="#334155", anchor="middle")
-        s.text(x + w / 2, 506, current, size=11.5, color="#B91C1C", anchor="middle", weight="bold")
+        s.add(f'<rect x="{x}" y="432" width="{w}" height="106" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="1.8"/>')
+        s.text(x + w / 2, 460, title, size=13, color=tc, anchor="middle", weight="bold")
+        s.text(x + w / 2, 484, sub, size=11.2, color="#334155", anchor="middle")
+        s.text(x + w / 2, 510, current, size=11.5, color="#B91C1C", anchor="middle", weight="bold")
 
-    # Left legend explaining why 100nF + 1nF pair
     s.callout(
-        30, 428, 360, 106,
+        30, 432, 362, 106,
         "为什么退耦电容总要 100nF + 1nF 成对？",
         [
             "• 10µF (C1)：像大水缸，管低频电源纹波。",
@@ -1193,14 +1166,13 @@ def gen_step09():
         bg="#EFF6FF", stroke="#60A5FA", title_color="#1D4ED8"
     )
 
-    stage_card(412, 320, "第一级：Q1 晶体振荡核心", "最怕电源吵闹！C6/C7 还顺带提供交流地", "耗电仅 0.73 mA（独享静音房）", "#F0FDF4", "#86EFAC", "#166534")
-    stage_card(754, 245, "第二级：Q2 缓冲放大", "吃主母线 VCC，放大 3.2×", "耗电 3.82 mA", "#EFF6FF", "#93C5FD", "#1E40AF")
-    stage_card(1025, 305, "第三级 Q3 + 第四级 LPF", "Q3 胃口最大！C15/C16 就近供水防震动", "耗电 13.43 mA → SMA 纯净输出", "#FAF5FF", "#D8B4FE", "#6B21A8")
+    stage_card(414, 322, "第一级：Q1 晶体振荡核心", "最怕电源吵闹！C6/C7 还顺带提供交流地", "耗电仅 0.73 mA（独享静音房）", "#F0FDF4", "#86EFAC", "#166534")
+    stage_card(756, 246, "第二级：Q2 缓冲放大", "吃主母线 VCC，放大 3.2×", "耗电 3.82 mA", "#EFF6FF", "#93C5FD", "#1E40AF")
+    stage_card(1026, 304, "第三级 Q3 + 第四级 LPF", "Q3 胃口最大！C15/C16 就近供水防震动", "耗电 13.43 mA → SMA 纯净输出", "#FAF5FF", "#D8B4FE", "#6B21A8")
 
-    # Signal flow arrows between bottom blocks
-    for ax in (732, 999):
-        s.wire(ax, 480, ax + 22, 480, color="#0F766E", width=2.4)
-        s.add(f'<polygon points="{ax+24},480 {ax+15},474 {ax+15},486" fill="#0F766E"/>')
+    for ax in (736, 1002):
+        s.wire(ax, 484, ax + 20, 484, color="#0F766E", width=2.4)
+        s.add(f'<polygon points="{ax+22},484 {ax+13},478 {ax+13},490" fill="#0F766E"/>')
 
     s.footer_bar(
         "全部 39 颗元器件 100% 归位！电源干净、各级互不打架，总电流仅 18.9mA！",
@@ -1220,4 +1192,4 @@ if __name__ == "__main__":
     gen_step07()
     gen_step08()
     gen_step09()
-    print("All 9 evolution comic SVGs generated successfully!")
+    print("All 9 polished evolution comic SVGs generated successfully!")

@@ -28,10 +28,13 @@
 zhendang/
 ├── README.md                                  # 项目总览与快速上手指南（本文件）
 ├── docs/
+│   ├── 00-circuit-evolution-guide.md          # 零基础连环画指南：10 步从最简 LC 进化到完整 20MHz 振荡器
 │   ├── 01-design-report.md                    # 详细电路设计文档、数学推导与仿真结果分析
 │   ├── 02-bom.md                              # 完整 BOM 物料清单、选型红线与替代方案
 │   ├── 03-pcb-layout-and-debug-guide.md       # 2层射频 PCB 布局规范、上电点检与实测调试指南
+│   ├── 04-shopping-list.md                    # 动手采购清单（买什么怎么做）
 │   └── images/
+│       ├── evolution/                         # 9 张连环画式分步进化原理图 (step01 ~ step09 SVG)
 │       ├── schematic.svg                      # 高清工程级中文原理图 (SVG 矢量图)
 │       ├── oscillator_transient_fft.png       # 非线性起振、稳态波形对比与 FFT 频谱图
 │       ├── lpf_frequency_response.png         # 5阶 50Ω LPF 幅频响应 S21 与回波损耗 S22
@@ -42,7 +45,8 @@ zhendang/
 │   ├── osc_20mhz_bjt.cir                      # 标准 SPICE 网表（兼容 ngspice / Xyce / LTspice）
 │   ├── osc_20mhz_bjt.asc                      # LTspice 图形原理图仿真工程
 │   ├── verify_oscillator.py                   # Python 完整直流/小信号/非线性时域+FFT 验证与绘图脚本
-│   └── generate_schematic_svg.py              # SVG 原理图生成脚本
+│   ├── generate_schematic_svg.py              # 完整原理图 SVG 生成脚本
+│   └── generate_evolution_svgs.py             # 连环画式 9 步分步原理图 SVG 生成脚本
 └── hardware/
     └── kicad/
         ├── osc_20mhz_5v.kicad_pro             # KiCad 7/8 工程配置（含 RF_50R / Power 网络类）
@@ -55,10 +59,11 @@ zhendang/
 
 ## 文档导航
 
-- **详细电路设计与参数推导**：[docs/01-design-report.md](file:///home/ubuntu/cppro/zhendang/docs/01-design-report.md)
-- **完整 BOM 与关键器件选型**：[docs/02-bom.md](file:///home/ubuntu/cppro/zhendang/docs/02-bom.md)（CSV 导入表：[bom/bom.csv](file:///home/ubuntu/cppro/zhendang/bom/bom.csv)）
-- **动手采购清单（买什么怎么做）**：[docs/04-shopping-list.md](file:///home/ubuntu/cppro/zhendang/docs/04-shopping-list.md)
-- **PCB 布局规范与实测调试**：[docs/03-pcb-layout-and-debug-guide.md](file:///home/ubuntu/cppro/zhendang/docs/03-pcb-layout-and-debug-guide.md)
+- **【零基础必看】连环画 10 步看懂整张原理图（从最简 LC 起步）**：[docs/00-circuit-evolution-guide.md](docs/00-circuit-evolution-guide.md)
+- **详细电路设计与参数推导**：[docs/01-design-report.md](docs/01-design-report.md)
+- **完整 BOM 与关键器件选型**：[docs/02-bom.md](docs/02-bom.md)（CSV 导入表：[bom/bom.csv](bom/bom.csv)）
+- **动手采购清单（买什么怎么做）**：[docs/04-shopping-list.md](docs/04-shopping-list.md)
+- **PCB 布局规范与实测调试**：[docs/03-pcb-layout-and-debug-guide.md](docs/03-pcb-layout-and-debug-guide.md)
 
 ---
 
